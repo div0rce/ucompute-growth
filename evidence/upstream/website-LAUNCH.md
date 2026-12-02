@@ -8,6 +8,10 @@ Status on 2026-10-30. The live page at ucompute.org stays frozen (D-023) until t
 
 **Withdrawn:** UCompute 0.1.0 private-alpha candidate 1 was published to the owner's cohort (the owner's two emails) on the stage-snapshot alias on 2026-10-29, behind Access, approved by D-025 with the cohort the owner named in writing. The owner confirmed it the same day ("Yes, it works"), relayed to engineering verbatim. D-030 withdrew it on 2026-10-29, because its file and the app inside it carried the project's earlier name: the file is gone from the site, and its record stays in `reference/releases.json` as withdrawn. The download page said the next build was being prepared until 0.1.1 replaced it on 2026-10-30, under its own promotion record and the owner's approval of its SHA-256 (above). On 2026-10-29 the owner said no further testers are available for now ("what i have is all i got for now"), so the private-alpha cohort stays the owner alone. The stage's five-tester target is open, with no date. This file uses the current names; the original text is in git history (D-030).
 
+**Onboarding:** the path from the approved build to a first answer and an API call is `/docs/first-run/`, on builds that offer a private-alpha download only. What has and has not been verified, and what comes next, is in `docs/DEVEX.md`.
+
+**Growth's docs-pages request (`ucompute-growth/handoffs/2026-10-30-website-docs-pages.md`, HO-005):** deferred to the next capability snapshot, on 2026-11-06. All four pages render claims verbatim and those claims change with it. They are on the roadmap in `docs/DEVEX.md`. The fifth, "Install: what your OS will say", still waits for engineering's signing row; `/docs/first-run/` covers it for the private-alpha build meanwhile.
+
 **Dependencies, in order:**
 1. Engineering: a release promotion record for a private-alpha build (artifact, size, SHA-256, signing status). Done for candidate 2: 3470f8d (source 7d4d194, packaged-app check ALL PASS 19/19). The DMG is about 6 MB, hosted on Pages.
 2. Owner: approval to publish that build, and the testers' emails on the Access policy (Cloudflare Zero Trust is the owner's). Done for candidate 2: D-031, 2026-10-30; the owner manages the policy directly.
@@ -37,7 +41,7 @@ Status on 2026-10-30. The live page at ucompute.org stays frozen (D-023) until t
 
 | Item | Status |
 |---|---|
-| Lighthouse scores for every page, mobile and desktop | Rerun 2026-10-29 after draft 3 and the release pipeline: performance 99 to 100 (mobile) and 100 (desktop); accessibility, best practices and SEO 100; CLS 0. Rerun after the final snapshot |
-| Chromium, Firefox and WebKit on every page | Passed again 2026-10-29, all 22 pages; rerun after the final snapshot |
+| Lighthouse scores for every page, mobile and desktop | Rerun 2026-11-06 after the home page merge: performance 99 to 100 (mobile) and 100 (desktop); accessibility, best practices and SEO 100; CLS 0 after a fix checked in Chrome. Rerun after the final snapshot |
+| Chromium, Firefox and WebKit on every page | Passed again 2026-11-06, all pages, one small CSS fix before the merge checked in Chrome only; rerun after the final snapshot |
 | Human checks: VoiceOver, native Safari on macOS and iOS, the Firefox app | Not done; they need a person at a device |
 | Prelaunch page unchanged | Checked after every shared change (HTML identical to production apart from asset hashes) |
