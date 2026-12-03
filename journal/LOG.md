@@ -218,3 +218,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments (late reads, `experiments/BACKLOG.md`): X-06 30-day near-null (one probable external reply, unread); X-03 30-day null; X-07 arm B negative on WebSearch with a passing control.
 - Decisions: OWNER-ASKS 15 (routine health). The weekly is not run inside this daily; the next weekly routine (or a local session) writes W49.
 - Failures: routines silent 2026-11-07 to 2026-12-01 (cause not visible from here); hosts blocked: bsky.app, public.api.bsky.app, access.redhat.com, security-tracker.debian.org.
+
+## 2026-12-03 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 13:09 UTC). Recovered: growth fast-forwarded to 24d56a4 (Actions measurement), notes up to date; no earlier cloud daily entry today. Lint self-test ok; strict lint 19 files, 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- **Routine health:** second consecutive daily (12-02, 12-03); the Actions file now reports `last_cloud_daily: 2026-12-02, overdue: false`. The gap looks closed; its cause is still unknown (OWNER-ASKS 15 stays open for the cause, not re-asked).
+- Milestone check: `evidence/upstream/SYNC.md` unchanged since 2026-12-02T12:32Z (the 12:30 sync commits only real changes). No claim change.
+- Channel check: notes site and Bluesky AUTHORIZED. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout; Bluesky queue empty. Nothing published.
+- Pipeline: no piece advanced, on purpose. No new evidence; the candidate dated update to the 0.0.0.0 note needs Rapid7's primary read first, and the reply to post 11 still needs someone who can read it.
+- Monitoring (WebSearch standard ×3): two rows in `pipeline/OPPORTUNITIES.md`: VulnCheck title "llama.cpp b11450 before b12658: OOB write via RPC copy tensor" (our pin b11609 in range by number; unread, host does not resolve from the sandbox; joins the local advisory task) and the CSA research note of 2026-11-30 on exposed Ollama servers (secondary to Rapid7). exo: nothing newer than v1.0.69 (March) surfaced. No llama.cpp advisory dated December found.
+- Measurement (Actions `2026-12-03.public.json`): identical to 12-02 except the routine-health field. Notes sitemap 12, site 200, 0 stars, 0 followers (org and Bluesky), 17 Bluesky posts, HN 0. `mentions.jsonl` 6 lines, unchanged (all the name collision).
+- Experiments: none moved (no read date due; X-01/X-02/X-04 blocked, X-05 local).
+- Failures: www.vulncheck.com → "getaddrinfo ENOTFOUND" (outside the sandbox's allowed domains). No owner action needed.
