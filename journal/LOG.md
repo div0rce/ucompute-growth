@@ -230,3 +230,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement (Actions `2026-12-03.public.json`): identical to 12-02 except the routine-health field. Notes sitemap 12, site 200, 0 stars, 0 followers (org and Bluesky), 17 Bluesky posts, HN 0. `mentions.jsonl` 6 lines, unchanged (all the name collision).
 - Experiments: none moved (no read date due; X-01/X-02/X-04 blocked, X-05 local).
 - Failures: www.vulncheck.com → "getaddrinfo ENOTFOUND" (outside the sandbox's allowed domains). No owner action needed.
+
+## 2026-12-04 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired ~13:08 UTC). Recovered: both checkouts up to date (growth d8322b5, checked out detached at origin/main; switched to `main`); no earlier cloud daily entry today. Lint self-test ok; strict lint 19 files, 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: third consecutive daily (12-02, 12-03, 12-04). Cause of the 26-day gap still unknown (OWNER-ASKS 15, not re-asked).
+- Milestone check: `evidence/upstream/SYNC.md` unchanged since 2026-12-02T12:32Z. No claim change.
+- Channel check: notes site and Bluesky AUTHORIZED. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout; Bluesky queue empty. Nothing published.
+- Pipeline: no piece advanced, on purpose. No new evidence; nothing found today is worth a note before it is verified.
+- Monitoring (WebSearch standard ×4): one row in `pipeline/OPPORTUNITIES.md`: **CVE-2026-86317** (llama.cpp RPC `deserialize_tensor` reachable assertion, published 2026-09-07, no fix listed; secondary only), missed by earlier runs; joins the local advisory task. Ollama: nothing newer than v0.40.17-rc3 (Nov 21). exo: nothing newer than v1.0.71 (April) surfaced. No llama.cpp advisory dated December found.
+- Measurement: no `2026-12-04.public.json` yet; the `public-measurement` scheduled run had not started by 13:15 UTC (last run 12-03 07:42; GitHub cron can be delayed or dropped, as on 12-01). Last values (12-03) unchanged: sitemap 12, 0 stars, 0 followers, 17 Bluesky posts, HN 0. `mentions.jsonl` 6 lines, unchanged.
+- Experiments: none moved (no read date due).
+- Failures: www.rapid7.com and app.opencve.io → "getaddrinfo ENOTFOUND" (outside the sandbox's allowed domains). No owner action needed.
