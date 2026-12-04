@@ -242,3 +242,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement: no `2026-12-04.public.json` yet; the `public-measurement` scheduled run had not started by 13:15 UTC (last run 12-03 07:42; GitHub cron can be delayed or dropped, as on 12-01). Last values (12-03) unchanged: sitemap 12, 0 stars, 0 followers, 17 Bluesky posts, HN 0. `mentions.jsonl` 6 lines, unchanged.
 - Experiments: none moved (no read date due).
 - Failures: www.rapid7.com and app.opencve.io → "getaddrinfo ENOTFOUND" (outside the sandbox's allowed domains). No owner action needed.
+- cloud daily retry: nothing to do (evening retry fired ~21:09 UTC; access check PUSH_OK again).
