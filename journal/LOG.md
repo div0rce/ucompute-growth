@@ -243,3 +243,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (no read date due).
 - Failures: www.rapid7.com and app.opencve.io → "getaddrinfo ENOTFOUND" (outside the sandbox's allowed domains). No owner action needed.
 - cloud daily retry: nothing to do (evening retry fired ~21:09 UTC; access check PUSH_OK again).
+
+## 2026-12-05 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired ~13:08 UTC). Recovered: growth at 545957d (checkout was detached; switched to `main`), notes up to date; no earlier cloud daily entry today. Lint self-test ok; strict lint 19 files, 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: fourth consecutive daily (12-02 to 12-05), and the 12-04 evening retry ran. The 12-04 `public-measurement` file arrived late (commit 5f31e6d), so the cron was delayed rather than dropped.
+- Milestone check: `evidence/upstream/SYNC.md` unchanged since 2026-12-02T12:32Z. No claim change.
+- Channel check: notes site and Bluesky AUTHORIZED. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout; Bluesky queue fully posted (post 21). Nothing published.
+- Pipeline: no piece advanced, on purpose. There's no new evidence, and the open candidates still need a primary read (Rapid7) or a person who can read the post-11 reply.
+- Monitoring (WebSearch standard ×3: llama.cpp RPC advisories, Ollama releases, exo): only items already recorded. No December llama.cpp advisory; Ollama nothing newer than v0.40.17-rc3 (Nov 21); exo nothing newer than v1.0.71 (April). No new OPPORTUNITIES row.
+- Measurement (Actions `2026-12-04.public.json`): unchanged from 12-03. Notes sitemap 12, site 200, 0 stars, org 3 repos and 0 followers, Bluesky 0 followers and 17 posts (post 11 reply count 1), HN 0. `mentions.jsonl` 6 lines, unchanged. 12-05 file not yet written at run time.
+- Experiments: none moved (no read date due).
+- Failures: none.
