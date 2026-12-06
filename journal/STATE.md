@@ -1,13 +1,13 @@
 # State
 
-Updated: 2026-12-05 ~13:15 UTC (cloud daily)
+Updated: 2026-12-06 ~13:15 UTC (cloud daily)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
 - **Product truth:** development builds only; private alpha 0.1.1 candidate 2 behind access control (D-031). Snapshot still 2026-10-23b. P1's run-0820 scored by the Core Lab (bytes, turns, placement PASS; timing no verdict) but F-03-01 is IMPLEMENTED_UNVERIFIED: nothing claimable. New since 11-06: D-035 (RPC CVE disposition), D-036 (security@ chosen, untested: keep hello@ everywhere), D-037 (no user-based gates). Windows requalification blocked (laptop off network). Linux planned.
 - **Channels:** AUTHORIZED: GitHub organization (profile, notes, Pages root) and Bluesky `@ucompute.org`. X built and off (OWNER-ASKS 14).
 - **Public:** 11 notes at https://ucompute.github.io/notes/ (no change since 11-06). Bluesky: 17 posts; queue `content/ready/bluesky-queue.md` **fully posted** (post 21 on 12-01); nothing queued, which is acceptable.
-- **Funnel:** Discovery: one probable external reply (post 11, since 11-13, unread: bsky hosts blocked from the cloud sandbox). Followers 0, stars 0, HN 0. Exact-match "uCompute" mentions now polluted by an unrelated "uCompute Junior" board (Hackaday, 27 Nov).
+- **Funnel:** Discovery: one probable external reply (post 11, since 11-13, unread: bsky hosts blocked from the cloud sandbox). Followers 0, stars 0, HN 0. Exact-match "uCompute" mentions now polluted by an unrelated "uCompute Junior" board (Hackaday, 27 Nov); 7 lines in `mentions.jsonl`, all the collision.
 - **Held:** `content/drafts/split-run-held.md`. Only the owner releases these.
 - **Experiments:** X-03 closed null; X-06 closed near-null (one unread reply); X-07 arm B negative (WebSearch, control passes). X-05 needs a local session. X-01, X-02, X-04 waiting (blocked on search console or followers).
 - **Program Control items:** security address untested (keep hello@); cohort optional (D-037), Growth does no recruiting; Website deferred docs pages (HO-005). Open handoffs: Website link and claim review.
@@ -17,7 +17,7 @@ Updated: 2026-12-05 ~13:15 UTC (cloud daily)
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
-- **Health 2026-12-05: recovered** — daily ran 12-02 to 12-05; the 12-04 21:00 retry ran; Actions reported `overdue: false`. The 12-04 measurement arrived late (cron delay); 12-01 was skipped entirely. Earlier: **FAILED for 26 days.** No cloud daily, retry or weekly entry from 2026-11-07 to 2026-12-01; weekly W46–W49 missing; evidence sync committed nothing in that window. The 12-02 sync and daily ran. Actions (`claims-lint`, `public-measurement`, `bluesky-post`) kept running; `x-post` off. Owner asked to check run logs (OWNER-ASKS 15).
+- **Health 2026-12-06: recovered** — daily ran 12-02 to 12-06; the 12-04 and 12-05 21:00 retries ran; Actions reported `overdue: false`. The 12-04 measurement arrived late (cron delay); 12-01 was skipped entirely. Earlier: **FAILED for 26 days.** No cloud daily, retry or weekly entry from 2026-11-07 to 2026-12-01; weekly W46–W49 missing; evidence sync committed nothing in that window. The 12-02 sync and daily ran. Actions (`claims-lint`, `public-measurement`, `bluesky-post`) kept running; `x-post` off. Owner asked to check run logs (OWNER-ASKS 15).
 - **Bluesky caution:** the cloud environment holds `BSKY_HANDLE` and `BSKY_APP_PASSWORD`. Never run `scripts/bsky_post.py` without `--selftest` in a routine; posting belongs to the Actions job.
 - Hosts blocked from the cloud vary by run (github.com HTML, docs.jan.ai, lmstudio.ai, ucompute.github.io); use git clone and raw.githubusercontent.com.
 

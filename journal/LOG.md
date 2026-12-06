@@ -256,3 +256,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (no read date due).
 - Failures: none.
 - cloud daily retry: nothing to do (evening retry fired 21:09 UTC; access check PUSH_OK again).
+
+## 2026-12-06 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired ~13:10 UTC). Recovered: growth fast-forwarded to 347c231, notes up to date; no earlier cloud daily entry today. Lint self-test ok; strict lint 15 files (ready+published) and 19 files (content), 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: fifth consecutive daily (12-02 to 12-06); the 12-05 retry ran. Tomorrow (Monday 12-07) the weekly routine should write W49/W50; that is the next health signal.
+- Milestone check: `evidence/upstream/SYNC.md` unchanged since 2026-12-02T12:32Z. No claim change.
+- Channel check: notes site and Bluesky AUTHORIZED. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout; Bluesky queue fully posted. Nothing published.
+- Pipeline: no piece advanced, on purpose: no new evidence, and the open candidates still need a primary read (Rapid7) or someone who can read the post-11 reply.
+- Monitoring (WebSearch standard ×3: llama.cpp RPC advisories, Ollama releases, exo / LM Link): only items already recorded. No December llama.cpp advisory; Ollama nothing newer than v0.40.17 rc (Nov 20–21); exo nothing newer than v1.0.71 (April); LM Link still preview. New `mentions.jsonl` line (7th, Bluesky, 2026-12-04) is the "uCompute Junior" Hackaday collision again; noted on the existing OPPORTUNITIES row, not a discovery event.
+- Measurement (Actions `2026-12-05.public.json`): unchanged from 12-04 except bsky mention count 6 → 7 (the collision) and new_mentions 1. Notes sitemap 12, 0 stars, 0 followers, 17 Bluesky posts, HN 0. Not re-measured.
+- Experiments: none moved (no read date due; X-01/X-02/X-04 blocked, X-05 local).
+- Failures: none.
