@@ -268,3 +268,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement (Actions `2026-12-05.public.json`): unchanged from 12-04 except bsky mention count 6 → 7 (the collision) and new_mentions 1. Notes sitemap 12, 0 stars, 0 followers, 17 Bluesky posts, HN 0. Not re-measured.
 - Experiments: none moved (no read date due; X-01/X-02/X-04 blocked, X-05 local).
 - Failures: none.
+- cloud daily retry: nothing to do (evening retry fired 21:08 UTC; access check PUSH_OK again).
