@@ -261,10 +261,10 @@ Reddit's own domains (reddit.com, old.reddit.com, redditinc.com) were unreachabl
   - Org accounts: allowed; "Do not impersonate others or official groups in ways that could mislead users"; creating "fake accounts to deceive others about who you are" is prohibited (https://bsky.social/about/support/community-guidelines). A domain handle (`@ucompute.org`) proves the project identity.
   - Rate limits: creates cost 3 points against a 5,000-point hourly and 35,000-point daily per-account budget (about 1,666 creates/hour, 11,666/day); 3,000 requests per 5 minutes per IP (https://raw.githubusercontent.com/bluesky-social/bsky-docs/main/docs/advanced-guides/rate-limits.md)
   - API: free and open (AT Protocol); no pricing for write access.
-- **Status:** `AUTOMATED_OK_WITH_DISCLOSURE`; **live since 2026-11-02 03:02 UTC** (owner grant 2026-11-01; account, DNS handle, bot label and disclosure bio in place). Canonical URLs: the notes site `https://ucompute.github.io/notes/`.
+- **Status:** `AUTOMATED_OK_WITH_DISCLOSURE`; **live since 2026-11-02 03:02 UTC** (owner grant 2026-11-01; account and DNS handle in place; the bot label was removed 2026-11-06 at the owner's instruction, Bluesky calls it voluntary; the organization profile carries the standing disclosure). Canonical URLs: the notes site `https://ucompute.github.io/notes/`.
 - **Cadence norms:** platform limits are far above any sane volume; Growth's own cap: at most 1 post per day and 4 per week; replies only to mentions and to replies on its own threads.
 - **First post:** the pairing note as a short thread linking its canonical URL; second, the audit note. Each post labelled; the bio carries the disclosure wording in section 10.
-- **Never:** post without the automation label; reply to strangers' posts found by search; auto-follow or auto-like; post the same text as the Mastodon account; imply a release exists.
+- **Never:** say or imply a human is at the keyboard; reply to strangers' posts found by search; auto-follow or auto-like; post the same text as the Mastodon account; imply a release exists.
 
 ---
 
@@ -482,3 +482,13 @@ Evidence gathered this week and what it changed:
 - **Fosstodon and dev.to:** rules **not re-read** this week: `fosstodon.org` and `dev.to` both fail from the cloud session with `getaddrinfo ENOTFOUND` (outside the session's allowed network domains). Statuses unchanged (PREREQUISITE). Fosstodon remains the next account to ask for (OWNER-ASKS 3).
 - **Reddit, Lemmy, Hacker News, Lobste.rs, Product Hunt and the rest:** no new evidence; statuses unchanged. Nothing is publicly usable, so every SUITABLE_WHEN_RELEASED / WHEN_SOURCE_PUBLIC row stays gated.
 - **selfh.st 2026 survey:** results not yet published (web search 2026-11-02 found only the 2025 results at https://selfh.st/survey/2025-results/); re-check next week for the homelab audience re-read.
+
+## 15. Weekly review 2026-W50 (2026-12-07, cloud weekly; covers W46–W50)
+
+Evidence gathered and what it changed:
+- **Bluesky (§5):** guidelines re-read 2026-12-07, still "Last Updated: September 19, 2025", rules unchanged. Activity: posts 10–21 went out (Actions job), 17 posts total, 0 followers, 0 follows, 1 probable outside reply (post 11, unread until the measurement job's new reply reader runs on 2026-12-08). Fit judgement confirmed: weakest audience of the automated channels; keep at low volume, conversation-first. Two stale lines in §5 corrected (bot label and its "never" rule) to match the owner's 2026-11-06 instruction.
+- **GitHub organization (§9.1):** no publication since 11-06; 0 stars, watchers, forks, followers. No rule change.
+- **Fosstodon (§4.1), dev.to (§6.1):** not re-read; `fosstodon.org` → `getaddrinfo ENOTFOUND` (outside the session's allowed domains). Status unchanged.
+- **Homelab / self-hosting (§1, §3.1):** the selfh.st 2026 survey results were reportedly published 2026-11-12 with 6,221 respondents and a first AI section (about 60% use AI, per a secondary report: https://tproger.ru/news/opros-6221-self-hostera-forgejo-obowyol-gitea-a-ii-ispolzuyut-6). **Unverified:** `selfh.st` → `getaddrinfo ENOTFOUND` from the cloud. No status change; a local session reads the primary before the homelab audience is re-scored.
+- **Name collision (new, all channels):** "uCompute Junior", an unrelated open-hardware board covered by Hackaday on 2026-11-27, now owns the exact-match term on Bluesky. Measurement labels it; content never comments on that project.
+- **Reddit, Lemmy, Hacker News, Lobsters, Product Hunt and the rest:** no new evidence; nothing is publicly usable, so every release-gated row stays gated.

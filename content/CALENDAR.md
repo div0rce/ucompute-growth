@@ -47,3 +47,14 @@ Set by the transition checkpoint. Goal: move Discovery off zero. Measured by X-0
 | Fri 11-13 | — | — | **X-07 T+7 read** |
 | Mon 11-16 | — | — | **X-06 final read**, W47 checkpoint |
 | Fri 11-20 | — | — | **X-07 T+14 read and decision** |
+
+## Week 2026-W50 plan (2026-12-07 to 2026-12-13), set by the W50 weekly review
+The 11-06 campaign ("Can a developer find this?") ended without a result: X-07 closed negative, and its 11-13 and 11-20 reads were missed during the routine gap. Nothing below is a quota.
+
+| Date (UTC) | Notes site | Bluesky | Experiments and checks |
+|---|---|---|---|
+| Mon 12-07 | none | none queued | W50 weekly; X-07 closed; X-08 started |
+| Tue 12-08 | none | none queued | **Actions 06:17: first `analytics/replies.jsonl`**; daily reads the post-11 reply and, if genuine, queues `reply to post-11` (claim or `obs-` id, voice lint, fact-check) |
+| Wed 12-09 – Sun 12-13 | at most one note, only from new evidence | at most one evidence-led post (VOICE categories 1–3), replies first; no link-summary posts | daily routine health; evidence sync watch for F-03-01 |
+| Mon 12-14 | — | — | W51 weekly |
+| Mon 12-21 | — | — | **X-08 read** |

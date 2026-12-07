@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Public, credential-free measurement for UCompute Growth. Runs in GitHub Actions daily.
 
-Writes analytics/measurements/<UTC date>.public.json and appends new mentions to analytics/mentions.jsonl.
+Writes analytics/measurements/<UTC date>.public.json, appends new mentions to analytics/mentions.jsonl and new
+replies to our own Bluesky posts to analytics/replies.jsonl (so the cloud routines, which cannot reach bsky.app,
+can read and answer them).
 Sources (all public, no account): ucompute.org (status, sitemap URL count), GitHub REST (public repo and org
 stats, repositories named like the project), Hacker News via Algolia (exact "ucompute", stories and
 comments), Bluesky AppView search. A source that fails is recorded as {"error": ...}, never guessed.
@@ -84,12 +86,45 @@ OWN_DID = "did:plc:w6gmfj3s5k3xwiwjwr35xpdv"  # @ucompute.org; our own posts are
 def not_ours(posts):
     return [p for p in posts if p.get("author", {}).get("did") != OWN_DID]
 
+# An unrelated open-hardware "uCompute Junior" board (Hackaday, 2026-11-27) shares the name; label, never drop.
+COLLISION = re.compile(r"junior|\bjr\b|pico|rp2040|rp2350|hackaday", re.I)
+
+def collision(text):
+    return bool(COLLISION.search(text or ""))
+
 def bsky():
     q = urllib.parse.urlencode({"q": "ucompute", "limit": 50})
     _, d = get(f"https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?{q}")
     hits = [{"src": "bsky", "id": p["uri"], "at": p.get("indexedAt"), "url": p["uri"],
              "text": (p.get("record", {}).get("text") or "")[:200]} for p in not_ours(d.get("posts", []))]
-    return {"count": len(hits), "hits": hits}
+    for h in hits:
+        if collision(h["text"]):
+            h["collision"] = True
+    return {"count": len(hits), "collision": sum(1 for h in hits if h.get("collision")), "hits": hits}
+
+def thread_replies(thread, parent_id):
+    """Direct replies by other accounts in an app.bsky.feed.getPostThread response."""
+    out = []
+    for r in (thread or {}).get("replies") or []:
+        p = r.get("post") if isinstance(r, dict) else None
+        if not p or p.get("author", {}).get("did") == OWN_DID:
+            continue
+        out.append({"id": p["uri"], "parent": parent_id, "at": p.get("indexedAt"),
+                    "author": p.get("author", {}).get("handle"), "text": (p.get("record", {}).get("text") or "")[:500]})
+    return out
+
+def replies(posts):
+    """Read-only: fetch replies to our posts whose replyCount > 0. posts = {post id: counts} from bluesky()."""
+    led = ROOT / "analytics" / "bluesky-posted.jsonl"
+    rows = [json.loads(l) for l in led.read_text().splitlines() if l.strip()] if led.exists() else []
+    found = []
+    for row in rows:
+        pid = row["uri"].rsplit("/", 1)[-1]
+        if (posts.get(pid) or {}).get("replyCount"):
+            q = urllib.parse.urlencode({"uri": row["uri"], "depth": 1, "parentHeight": 0})
+            _, d = get(f"https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?{q}")
+            found += thread_replies(d.get("thread"), row["id"])
+    return found
 
 def bluesky():
     """Public counts for @ucompute.org and engagement on every post in analytics/bluesky-posted.jsonl."""
@@ -121,6 +156,19 @@ def main():
     for k in ("hn", "bsky"):
         out[k].pop("hits", None)
     out["new_mentions"] = len(new)
+    out["new_mentions_not_collision"] = sum(1 for h in new if not h.get("collision"))
+    rfile = ROOT / "analytics" / "replies.jsonl"
+    got = safe(lambda: replies((out["bluesky_account"] or {}).get("posts") or {}))
+    if isinstance(got, list):
+        rseen = {json.loads(l)["id"] for l in rfile.read_text().splitlines() if l.strip()} if rfile.exists() else set()
+        rnew = [r for r in got if r["id"] not in rseen]
+        if rnew:
+            with rfile.open("a") as f:
+                for r in rnew:
+                    f.write(json.dumps(r) + "\n")
+        out["bluesky_replies"] = {"external": len(got), "new": len(rnew)}
+    else:
+        out["bluesky_replies"] = got
     log = (ROOT / "journal" / "LOG.md").read_text()
     out["routine_health"] = {"last_cloud_daily": str(last_daily(log)), "overdue": daily_overdue(log, today)}
     (mdir / f"{today.isoformat()}.public.json").write_text(json.dumps(out, indent=1) + "\n")
@@ -134,6 +182,14 @@ def selftest():
     assert not daily_overdue(log, dt.date(2026, 11, 3)) and daily_overdue(log, dt.date(2026, 11, 4))
     assert daily_overdue("no entries", dt.date(2026, 11, 1)) and not daily_overdue("no entries", dt.date(2026, 10, 31))
     assert not_ours([{"author": {"did": OWN_DID}}, {"author": {"did": "did:plc:x"}}]) == [{"author": {"did": "did:plc:x"}}]
+    assert collision("uCompute Junior: a Pico carrier board") and not collision("UCompute pairs devices")
+    t = {"replies": [{"post": {"uri": "at://x/app.bsky.feed.post/r1", "author": {"did": "did:plc:x", "handle": "a.test"},
+                                "record": {"text": "hi"}, "indexedAt": "t"}},
+                     {"post": {"uri": "at://o/app.bsky.feed.post/r2", "author": {"did": OWN_DID}}},
+                     {"$type": "app.bsky.feed.defs#notFoundPost", "uri": "at://z"}]}
+    assert thread_replies(t, "post-11") == [{"id": "at://x/app.bsky.feed.post/r1", "parent": "post-11", "at": "t",
+                                             "author": "a.test", "text": "hi"}]
+    assert thread_replies(None, "p") == []
     print("measure_public selftest: ok")
 
 if __name__ == "__main__":

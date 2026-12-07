@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 ~13:15 UTC (cloud daily)
+Updated: 2026-12-07 ~14:40 UTC (cloud weekly W50)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -9,7 +9,9 @@ Updated: 2026-12-07 ~13:15 UTC (cloud daily)
 - **Public:** 11 notes at https://ucompute.github.io/notes/ (no change since 11-06). Bluesky: 17 posts; queue `content/ready/bluesky-queue.md` **fully posted** (post 21 on 12-01); nothing queued, which is acceptable.
 - **Funnel:** Discovery: one probable external reply (post 11, since 11-13, unread: bsky hosts blocked from the cloud sandbox). Followers 0, stars 0, HN 0. Exact-match "uCompute" mentions now polluted by an unrelated "uCompute Junior" board (Hackaday, 27 Nov); 7 lines in `mentions.jsonl`, all the collision.
 - **Held:** `content/drafts/split-run-held.md`. Only the owner releases these.
-- **Experiments:** X-03 closed null; X-06 closed near-null (one unread reply); X-07 arm B negative (WebSearch, control passes). X-05 needs a local session. X-01, X-02, X-04 waiting (blocked on search console or followers).
+- **Experiments (W50):** X-03 closed null; X-06 closed near-null; **X-07 closed negative** (T+31, control passes; no more metadata work); **X-02/X-04 abandoned on Bluesky** (0 followers); X-01 blocked (OWNER-ASKS 12); X-05 local only. **X-08 started**: answer the post-11 reply, read 2026-12-21.
+- **Weekly W50:** `analytics/weekly/2026-W50.md` (covers W46–W50). Strategy: Bluesky conversation-first and evidence-only (no link-summary posts; post 14 judged bad, 12 and 17 weak); no search-metadata work until OWNER-ASKS 12/13; notes only from new evidence.
+- **Measurement change (W50):** `scripts/measure_public.py` now reads replies to our Bluesky posts into `analytics/replies.jsonl` (first run 2026-12-08 06:17 UTC) and labels the "uCompute Junior" collision (`collision: true`, `new_mentions_not_collision`). 5 historical mention lines labelled.
 - **Program Control items:** security address untested (keep hello@); cohort optional (D-037), Growth does no recruiting; Website deferred docs pages (HO-005). Open handoffs: Website link and claim review.
 
 ## Routine ids
@@ -17,17 +19,17 @@ Updated: 2026-12-07 ~13:15 UTC (cloud daily)
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
-- **Health 2026-12-07: recovered** — daily ran 12-02 to 12-07; the 12-04, 12-05 and 12-06 21:00 retries ran; the weekly is due today at 14:00 UTC (first since the gap); Actions reported `overdue: false`. The 12-04 measurement arrived late (cron delay); 12-01 was skipped entirely. Earlier: **FAILED for 26 days.** No cloud daily, retry or weekly entry from 2026-11-07 to 2026-12-01; weekly W46–W49 missing; evidence sync committed nothing in that window. The 12-02 sync and daily ran. Actions (`claims-lint`, `public-measurement`, `bluesky-post`) kept running; `x-post` off. Owner asked to check run logs (OWNER-ASKS 15).
+- **Health 2026-12-07: recovered** — daily ran 12-02 to 12-07; the 12-04, 12-05 and 12-06 21:00 retries ran; the weekly ran today on its slot and wrote W50 (first since the gap); Actions reported `overdue: false`. The 12-04 measurement arrived late (cron delay); 12-01 was skipped entirely. Earlier: **FAILED for 26 days.** No cloud daily, retry or weekly entry from 2026-11-07 to 2026-12-01; weekly W46–W49 missing; evidence sync committed nothing in that window. The 12-02 sync and daily ran. Actions (`claims-lint`, `public-measurement`, `bluesky-post`) kept running; `x-post` off. Owner asked to check run logs (OWNER-ASKS 15).
 - **Bluesky caution:** the cloud environment holds `BSKY_HANDLE` and `BSKY_APP_PASSWORD`. Never run `scripts/bsky_post.py` without `--selftest` in a routine; posting belongs to the Actions job.
 - Hosts blocked from the cloud vary by run (github.com HTML, docs.jan.ai, lmstudio.ai, ucompute.github.io); use git clone and raw.githubusercontent.com.
 
 ## Next actions (ranked)
-1. **Routine health (OWNER-ASKS 15):** daily and retry run again; check that today's weekly (W49/W50, 12-07 14:00 UTC) wrote `analytics/weekly/`; if not, record a failure. Cause of the gap still unknown.
-2. **Read and, if genuine, answer the reply on post 11** (local session or a run that can reach bsky.app). Reply text goes into the queue as `reply to post-11`, claim or `obs-` id, voice lint, then the job posts it. Never answer spam.
-3. **Weekly W49 (next Monday's routine or a local session):** one checkpoint covering W46–W49 in the five headings; reread posts 10–21 against `charter/VOICE.md`; decide X-06/X-03 follow-ups honestly (the channel alone does not produce discovery).
-4. **Measurement fix (local session):** filter the "uCompute Junior" collision out of `analytics/mentions.jsonl` matching (`measure_public.py`).
-5. **Advisory check (local/Program Control):** CVE-2026-86317 (RPC `deserialize_tensor` reachable assertion, 2026-09-07, no fix listed; same function as -78147 under D-035), VulnCheck "b11450 before b12658, OOB write via RPC copy tensor" (12-03, title only; pin b11609 in range by number) and CVE-2026-118375 (llama.cpp RDMA transport, b8841–b11865; pin b11609 in range by number) at a primary source, and whether the shipped engine builds RDMA. Nothing public until verified.
+1. **X-08: read `analytics/replies.jsonl`** after the 2026-12-08 Actions run. If the post-11 reply is a genuine question or comment, queue an answer in `content/ready/bluesky-queue.md` as `reply to post-11` (claim or `obs-` id, voice lint, independent fact-check); never answer spam; never record the author's handle outside `analytics/`. If the file is missing or `bluesky_replies` shows an error, log the exact error and fix the reader (`scripts/measure_public.py`, selftest in `claims-lint`).
+2. **Routine health:** one "cloud daily" entry every UTC day; two days without one is a failure for the log and OWNER-ASKS. Cause of the 26-day gap still unknown (OWNER-ASKS 15, not re-asked).
+3. **One real story from the evidence:** look in `evidence/upstream/` for a non-split failure, unknown or number not yet posted; at most one post or note; VOICE categories 1–3 only; no link-summary posts. Nothing qualifies → publish nothing.
+4. **Advisory check (local/Program Control):** CVE-2026-86317, the VulnCheck "RPC copy tensor" OOB write (b11450–b12658) and CVE-2026-118375 (RDMA) against pin b11609 at a primary source; nothing public until verified. See the W50 competitor re-check in `research/COMPETITORS.md` for what the cloud could confirm.
+5. **Local session:** Rapid7 primary for the 0.0.0.0 note's dated update; selfh.st 2026 survey primary (homelab re-score trigger); Fosstodon rules re-read; repository traffic (X-05).
 6. **Watch `evidence/upstream/`:** when F-03-01 turns VERIFIED and `claims.json` changes, update `mesh-pair-choose` and `planned` and reconsider the held drafts.
-7. **Pipeline:** only real new material; candidate dated addition to `2026-11-03-what-0000-exposes` from Rapid7's primary (exposed `:cloud` models).
-8. **Owner decisions pending:** OWNER-ASKS 12 (search console, the only route left for X-07/X-01), 13, 14, 3, 5, 9, 15. Don't re-ask.
+7. **Owner decisions pending:** OWNER-ASKS 12 (search console) and 13 (one inbound link) are now the only discovery routes left for the notes (X-07 closed); then 14, 3, 5, 9, 15. Don't re-ask.
+8. Next weekly: Monday 2026-12-14 (W51).
 0. Routine health: if two consecutive UTC days pass with no "cloud daily" entry in `journal/LOG.md`, record a failure here and in OWNER-ASKS.
