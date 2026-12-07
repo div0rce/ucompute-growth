@@ -269,3 +269,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (no read date due; X-01/X-02/X-04 blocked, X-05 local).
 - Failures: none.
 - cloud daily retry: nothing to do (evening retry fired 21:08 UTC; access check PUSH_OK again).
+
+## 2026-12-07 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired ~13:08 UTC). Recovered: both checkouts up to date (growth 86b465a); no earlier cloud daily entry today. Lint self-test ok; strict lint 15 files (ready+published) and 19 files (content), 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: sixth consecutive daily (12-02 to 12-07); the 12-06 retry ran. Today is Monday: the weekly routine (14:00 UTC) should write the W49/W50 checkpoint; that is the next health signal.
+- Milestone check: `evidence/upstream/SYNC.md` unchanged since 2026-12-02T12:32Z. No claim change.
+- Channel check: notes site and Bluesky AUTHORIZED. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout; Bluesky queue fully posted. Nothing published.
+- Pipeline: no piece advanced, on purpose. There's no new evidence, and the open candidates still need a primary read (Rapid7) or someone who can read the post-11 reply.
+- Monitoring (WebSearch standard ×3: llama.cpp RPC advisories, Ollama releases, exo): only items already recorded (CVE-2026-34159/-39909/-78147/-78148/-86317/-118375 all known). No December llama.cpp advisory; Ollama nothing newer than v0.40.17-rc3 (Nov 21); exo nothing newer than v1.0.71 (April). No new OPPORTUNITIES row.
+- Measurement (Actions `2026-12-06.public.json`): unchanged from 12-05 except new_mentions 1 → 0. Notes sitemap 12, 0 stars, 0 followers, 17 Bluesky posts, HN 0. `mentions.jsonl` 7 lines, unchanged. The 12-07 file had not been written at run time.
+- Experiments: none moved (no read date due).
+- Failures: none.

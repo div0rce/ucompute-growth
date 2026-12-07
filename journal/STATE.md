@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 ~13:15 UTC (cloud daily)
+Updated: 2026-12-07 ~13:15 UTC (cloud daily)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -17,12 +17,12 @@ Updated: 2026-12-06 ~13:15 UTC (cloud daily)
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
-- **Health 2026-12-06: recovered** — daily ran 12-02 to 12-06; the 12-04 and 12-05 21:00 retries ran; Actions reported `overdue: false`. The 12-04 measurement arrived late (cron delay); 12-01 was skipped entirely. Earlier: **FAILED for 26 days.** No cloud daily, retry or weekly entry from 2026-11-07 to 2026-12-01; weekly W46–W49 missing; evidence sync committed nothing in that window. The 12-02 sync and daily ran. Actions (`claims-lint`, `public-measurement`, `bluesky-post`) kept running; `x-post` off. Owner asked to check run logs (OWNER-ASKS 15).
+- **Health 2026-12-07: recovered** — daily ran 12-02 to 12-07; the 12-04, 12-05 and 12-06 21:00 retries ran; the weekly is due today at 14:00 UTC (first since the gap); Actions reported `overdue: false`. The 12-04 measurement arrived late (cron delay); 12-01 was skipped entirely. Earlier: **FAILED for 26 days.** No cloud daily, retry or weekly entry from 2026-11-07 to 2026-12-01; weekly W46–W49 missing; evidence sync committed nothing in that window. The 12-02 sync and daily ran. Actions (`claims-lint`, `public-measurement`, `bluesky-post`) kept running; `x-post` off. Owner asked to check run logs (OWNER-ASKS 15).
 - **Bluesky caution:** the cloud environment holds `BSKY_HANDLE` and `BSKY_APP_PASSWORD`. Never run `scripts/bsky_post.py` without `--selftest` in a routine; posting belongs to the Actions job.
 - Hosts blocked from the cloud vary by run (github.com HTML, docs.jan.ai, lmstudio.ai, ucompute.github.io); use git clone and raw.githubusercontent.com.
 
 ## Next actions (ranked)
-1. **Routine health (OWNER-ASKS 15):** daily and retry run again; watch that Monday's weekly (W49/W50, 12-07) runs. Cause of the gap still unknown.
+1. **Routine health (OWNER-ASKS 15):** daily and retry run again; check that today's weekly (W49/W50, 12-07 14:00 UTC) wrote `analytics/weekly/`; if not, record a failure. Cause of the gap still unknown.
 2. **Read and, if genuine, answer the reply on post 11** (local session or a run that can reach bsky.app). Reply text goes into the queue as `reply to post-11`, claim or `obs-` id, voice lint, then the job posts it. Never answer spam.
 3. **Weekly W49 (next Monday's routine or a local session):** one checkpoint covering W46–W49 in the five headings; reread posts 10–21 against `charter/VOICE.md`; decide X-06/X-03 follow-ups honestly (the channel alone does not produce discovery).
 4. **Measurement fix (local session):** filter the "uCompute Junior" collision out of `analytics/mentions.jsonl` matching (`measure_public.py`).
