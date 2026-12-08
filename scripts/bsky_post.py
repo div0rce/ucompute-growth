@@ -2,7 +2,9 @@
 """Post the next queued UCompute post to Bluesky. Runs daily in GitHub Actions.
 
 Queue: the "## Post N ..." sections of content/ready/bluesky-queue.md, in file order. Heading tokens: "pinned" pins the
-post, "reply to post-N" threads it under that ledger entry, "not before YYYY-MM-DD" is a floor, not an appointment.
+post, "reply to post-N" threads it under that ledger entry, "reply to <rkey> on post-N" answers an outside reply recorded in
+analytics/replies.jsonl (looked up by its record key, so no handle or DID sits in the queue), "not before YYYY-MM-DD" is a
+floor, not an appointment.
 Ledger: analytics/bluesky-posted.jsonl (one JSON line per post).
 Before posting: the account's profile carries the queue's bio and no "bot" self-label (owner's instruction, 2026-11-06;
 Bluesky's label is voluntary); caps hold
@@ -11,13 +13,15 @@ most 300 characters; every link, if there is one, answers HTTP 200; the text pas
 (an app password stored as a repository secret by the owner; never printed). Without them it exits 0 with a notice.
 ponytail: stdlib urllib; no thumbnail upload for link cards.
 """
-import datetime as dt, json, os, pathlib, re, subprocess, sys, tempfile, urllib.request, urllib.error
+import datetime as dt, json, os, pathlib, re, subprocess, sys, tempfile, urllib.parse, urllib.request, urllib.error
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from voice_lint import findings as voice_findings
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "content" / "ready" / "bluesky-queue.md"
 LEDGER = ROOT / "analytics" / "bluesky-posted.jsonl"
+REPLIES = ROOT / "analytics" / "replies.jsonl"
+APPVIEW = "https://api.bsky.app/xrpc/"  # the public read host measure_public.py uses from Actions
 PDS = "https://bsky.social/xrpc/"
 URL_RE = re.compile(r"https?://[^\s)]+")
 DAY_CAP, WEEK_CAP, MAX_LEN = 1, 4, 300
@@ -41,8 +45,18 @@ def facets(text):
 def heading_meta(heading):
     """(not_before, reply_to_post_id) from a queue heading."""
     nb = re.search(r"not before (\d{4}-\d{2}-\d{2})", heading)
-    rp = re.search(r"reply to (post-\d+)", heading)
+    rp = re.search(r"reply to (?:[a-z0-9]+ on )?(post-\d+)", heading)
     return (nb.group(1) if nb else ""), (rp.group(1) if rp else None)
+
+def outside_rkey(heading):
+    """Record key of the outside reply being answered ("reply to <rkey> on post-N"), else None."""
+    m = re.search(r"reply to ([a-z0-9]+) on post-\d+", heading)
+    return m.group(1) if m else None
+
+def outside_uri(rkey, parent_id, replies):
+    """The at:// URI in replies.jsonl whose record key is rkey and which replied to our post parent_id, else None."""
+    hits = [r["id"] for r in replies if r.get("parent") == parent_id and r["id"].rsplit("/", 1)[-1] == rkey]
+    return hits[0] if len(hits) == 1 else None
 
 def caps_ok(ledger, now, exempt=False):
     ts = [dt.datetime.fromisoformat(e["at"]) for e in ledger]
@@ -50,10 +64,10 @@ def caps_ok(ledger, now, exempt=False):
     week = sum(1 for t in ts if now - t < dt.timedelta(days=7))
     return today < DAY_CAP and (exempt or week < WEEK_CAP)
 
-def call(method, body=None, token=None, get=False):
-    url = PDS + method
+def call(method, body=None, token=None, get=False, base=PDS):
+    url = base + method
     if get and body:
-        url += "?" + "&".join(f"{k}={v}" for k, v in body.items())
+        url += "?" + urllib.parse.urlencode(body)
     req = urllib.request.Request(url, data=None if get else json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json",
                                           **({"Authorization": f"Bearer {token}"} if token else {})})
@@ -128,6 +142,14 @@ def main():
             parent = next(e for e in ledger if e["id"] == reply_to)
             ref = {"uri": parent["uri"], "cid": parent["cid"]}
             rec["reply"] = {"root": ref, "parent": ref}
+            rkey = outside_rkey(heading)
+            if rkey:
+                replies = [json.loads(l) for l in REPLIES.read_text().splitlines() if l.strip()] if REPLIES.exists() else []
+                uri = outside_uri(rkey, reply_to, replies)
+                got = call("app.bsky.feed.getPosts", {"uris": uri}, get=True, base=APPVIEW).get("posts") if uri else []
+                if not got:
+                    print(f"bsky_post: {pid} held (the outside reply {rkey} is not in replies.jsonl or no longer exists)"); continue
+                rec["reply"] = {"root": ref, "parent": {"uri": got[0]["uri"], "cid": got[0]["cid"]}}
         if links:
             rec["facets"] = facets(text)
             rec["embed"] = {"$type": "app.bsky.embed.external",
@@ -160,6 +182,11 @@ def selftest():
     assert not caps_ok(week, now) and caps_ok(week[1:], now)
     assert heading_meta(" (pinned; not before 2026-11-07)") == ("2026-11-07", None)
     assert heading_meta(" (reply to post-4; correction)") == ("", "post-4")
+    assert heading_meta(" (reply to 3n26jfh5ro22e on post-11)") == ("", "post-11")
+    assert outside_rkey(" (reply to 3n26jfh5ro22e on post-11)") == "3n26jfh5ro22e" and outside_rkey(" (reply to post-4)") is None
+    rs = [{"id": "at://did:plc:x/app.bsky.feed.post/3n26jfh5ro22e", "parent": "post-11"}]
+    assert outside_uri("3n26jfh5ro22e", "post-11", rs) == rs[0]["id"]
+    assert outside_uri("3n26jfh5ro22e", "post-12", rs) is None and outside_uri("zzz", "post-11", rs) is None
     assert caps_ok(week[1:], now) and not caps_ok(week, now) and caps_ok(week, now, exempt=True)
     assert not caps_ok([{"at": "2026-11-02T01:00:00+00:00"}], now, exempt=True), "exempt skips the week, never the day"
     assert without_bot(["bot", "x"])["labels"]["values"] == [{"val": "x"}]
