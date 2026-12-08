@@ -54,7 +54,7 @@ The 11-06 campaign ("Can a developer find this?") ended without a result: X-07 c
 | Date (UTC) | Notes site | Bluesky | Experiments and checks |
 |---|---|---|---|
 | Mon 12-07 | none | none queued | W50 weekly; X-07 closed; X-08 started |
-| Tue 12-08 | none | none queued | **Actions 06:17: first `analytics/replies.jsonl`**; daily reads the post-11 reply and, if genuine, queues `reply to post-11` (claim or `obs-` id, voice lint, fact-check) |
+| Tue 12-08 | none | post 22 (reply on post 11) | done: replies.jsonl arrived 12-07 19:51; daily read the post-11 reply and, if genuine, queues `reply to post-11` (claim or `obs-` id, voice lint, fact-check) |
 | Wed 12-09 – Sun 12-13 | at most one note, only from new evidence | at most one evidence-led post (VOICE categories 1–3), replies first; no link-summary posts | daily routine health; evidence sync watch for F-03-01 |
 | Mon 12-14 | — | — | W51 weekly |
 | Mon 12-21 | — | — | **X-08 read** |
