@@ -307,3 +307,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement (Actions `2026-12-07.public.json`): unchanged. Notes sitemap 12, site 200, 0 stars, org 3 repos and 0 followers, Bluesky 0 followers, 17 posts, HN 0. `mentions.jsonl` 7 lines, unchanged. The 12-08 file had not been written at run time.
 - Experiments: X-08 moved (reply queued; read 2026-12-21). No other.
 - Failures: api.bsky.app and www.sans.org unreachable from the sandbox (exact errors above). No owner action needed.
+- cloud daily retry: nothing to do (evening retry fired 21:09 UTC; access check PUSH_OK again).
