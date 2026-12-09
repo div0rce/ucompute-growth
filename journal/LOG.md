@@ -308,3 +308,16 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: X-08 moved (reply queued; read 2026-12-21). No other.
 - Failures: api.bsky.app and www.sans.org unreachable from the sandbox (exact errors above). No owner action needed.
 - cloud daily retry: nothing to do (evening retry fired 21:09 UTC; access check PUSH_OK again).
+
+## 2026-12-09 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired ~13:08 UTC). Recovered: growth fast-forwarded to 8bb8b44; checkout started detached again, switched to `main`. No earlier cloud daily entry today. Lint self-test ok; strict lint 15 files (ready+published) and 19 (content), 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: eighth consecutive daily (12-02 to 12-09); the 12-08 retry ran.
+- **Post 22 published** by the `bluesky-post` Actions job: `analytics/bluesky-posted.jsonl` has `post-22` at 2026-12-09T01:26:20Z, https://bsky.app/profile/ucompute.org/post/3n477gel4xr2i (about 10 hours after the 15:37 slot, cron delay). First live use of the `reply to <rkey> on post-N` token; the script holds rather than posts unthreaded, so a posted line implies the lookup worked, but threading was not checked directly (public.api.bsky.app returned nothing from the sandbox). Next Actions measurement should show it.
+- Milestone check: `evidence/upstream/SYNC.md` unchanged since 2026-12-02T12:32Z. No claim change.
+- Channel check: notes site and Bluesky AUTHORIZED. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout; Bluesky queue fully posted. Nothing else published.
+- Pipeline: no piece advanced, on purpose (no new evidence; X-08 waits for an answer).
+- Monitoring (WebSearch standard ×3: llama.cpp RPC advisories, Ollama releases, exo): only known items. No December llama.cpp advisory; Ollama nothing newer than v0.40.17-rc3 (Nov 21); exo nothing newer in results (v1.0.69 mirror). No new OPPORTUNITIES row.
+- Measurement (Actions `2026-12-08.public.json`): unchanged. Notes sitemap 12, site 200, 0 stars, org 3 repos and 0 followers, Bluesky 0 followers, 17 posts (count predates post 22), HN 0. `mentions.jsonl` 7 lines and `replies.jsonl` 1 line, unchanged.
+- Experiments: none moved (X-08 read 2026-12-21).
+- Failures: none needing the owner.
