@@ -321,3 +321,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement (Actions `2026-12-08.public.json`): unchanged. Notes sitemap 12, site 200, 0 stars, org 3 repos and 0 followers, Bluesky 0 followers, 17 posts (count predates post 22), HN 0. `mentions.jsonl` 7 lines and `replies.jsonl` 1 line, unchanged.
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none needing the owner.
+- cloud daily retry: nothing to do (evening retry fired 21:09 UTC; access check PUSH_OK again).
