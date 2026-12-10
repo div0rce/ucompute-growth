@@ -335,3 +335,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement (Actions `2026-12-09.public.json`): unchanged from 12-08 except Bluesky postsCount 18 and `last_cloud_daily` 2026-12-09. Notes sitemap 12, 0 stars, 0 followers, HN 0. `mentions.jsonl` 7 lines, unchanged. The 12-10 file had not been written at run time. Not re-measured.
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: public.api.bsky.app and lmstudio.ai unreachable from the sandbox (exact errors above). No owner action needed.
+- cloud daily retry: nothing to do (evening retry fired 21:09 UTC; access check PUSH_OK again).
