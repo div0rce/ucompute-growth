@@ -322,3 +322,16 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none needing the owner.
 - cloud daily retry: nothing to do (evening retry fired 21:09 UTC; access check PUSH_OK again).
+
+## 2026-12-10 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired ~13:08 UTC). Recovered: growth checkout started detached again; switched to `main` and fast-forwarded to 997b1b6. No earlier cloud daily entry today. Lint self-test ok; strict lint 15 files (ready+published) and 19 (content), 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: ninth consecutive daily (12-02 to 12-10); the 12-09 retry ran.
+- Milestone check: `evidence/upstream/SYNC.md` unchanged since 2026-12-02T12:32Z (no evidence commit since). No claim change.
+- Channel check: notes site and Bluesky AUTHORIZED. No new ready note (11 published, unchanged); Bluesky queue fully posted. Nothing published.
+- **Post 22 confirmed in measurement:** `2026-12-09.public.json` shows postsCount 17 → 18 and a new entry for 3n477gel4xr2i (0 likes, reposts, replies, quotes). Post 11 (3n22y3capn22s) replyCount stays 1, which fits post 22 being a reply to their reply rather than to post 11 directly (Bluesky counts direct replies). Threading still not checked directly: public.api.bsky.app → "connect_rejected, HTTP 403 (this session's network settings don't allow this host)". No answer in `replies.jsonl` (1 line, unchanged).
+- Pipeline: no piece advanced, on purpose (no new evidence; X-08 waits for an answer).
+- Monitoring (WebSearch standard ×3: llama.cpp RPC advisories, Ollama releases, LM Studio / exo): no December llama.cpp advisory (known CVEs only); Ollama nothing newer than v0.40.17-rc3 (Nov 21); exo nothing. One new OPPORTUNITIES row (watch): LM Studio 0.4.30 changelog dated 2026-12-05, "memory estimates and model defaults" per search summary; lmstudio.ai → 403 at the agent proxy.
+- Measurement (Actions `2026-12-09.public.json`): unchanged from 12-08 except Bluesky postsCount 18 and `last_cloud_daily` 2026-12-09. Notes sitemap 12, 0 stars, 0 followers, HN 0. `mentions.jsonl` 7 lines, unchanged. The 12-10 file had not been written at run time. Not re-measured.
+- Experiments: none moved (X-08 read 2026-12-21).
+- Failures: public.api.bsky.app and lmstudio.ai unreachable from the sandbox (exact errors above). No owner action needed.
