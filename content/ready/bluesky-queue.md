@@ -6,7 +6,7 @@ audience: multi-device-developers, local-ai-developers, oss-infra
 channel_intent: Bluesky @ucompute.org (owner's grant)
 claims: [no-release, run-local, mesh-pair-choose, connect-by-address, catalog-fit, planned, split-design, pairing-code, obs-keepalive, obs-soak-kills, obs-soak-miss, obs-wifi-drop, obs-dev-mac, obs-spake2]
 status: ready
-review: independent fact-check 2026-11-06, 16 findings applied; post 22 independent fact-check 2026-12-08 (1 major, 1 minor applied). Re-check "last run" (post 15) and the crate version (post 21) on their posting dates
+review: independent fact-check 2026-11-06, 16 findings applied; post 22 independent fact-check 2026-12-08 (1 major, 1 minor applied); post 23 independent fact-check 2026-12-11 (1 major, 2 minor applied). Re-check "last run" (post 15) and the crate version (post 21) on their posting dates
 sources: evidence/upstream/ (see each claim and observation id); charter/VOICE.md
 ---
 
@@ -74,6 +74,10 @@ The SPAKE2 crate in our pairing flow is three years old, unaudited, and says its
 ## Post 22 (reply to 3n26jfh5ro22e on post-11)
 
 Could be. Ours showed up in bursts of 40 requests under a second apart on one test machine, so we doubt an idle timeout is the whole story, though we didn't check if failures followed gaps. We stopped reusing those connections rather than tune the timeout. Why the server closes them is still open.
+
+## Post 23 (reply to 3n4cielkaz222 on post-22)
+
+A cap would fit bursts better than idle time does. We didn't log requests per connection, so we can't check it against those runs. A fresh connection per request made the failures go away in two short runs on one test machine, which fits a cap as well as an idle timeout. Still open on our side.
 
 ## Rules for this account
 - Ceilings, not targets: one post a day and four a week. Corrections and the pinned post don't count against the week.

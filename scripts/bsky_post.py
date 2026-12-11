@@ -53,6 +53,12 @@ def outside_rkey(heading):
     m = re.search(r"reply to ([a-z0-9]+) on post-\d+", heading)
     return m.group(1) if m else None
 
+def thread_root(post, fallback):
+    """Root of the thread an outside reply sits in (from its own record), so a reply deeper than one level keeps the
+    original root; falls back to our post when the record carries none."""
+    root = ((post.get("record") or {}).get("reply") or {}).get("root") or {}
+    return {"uri": root["uri"], "cid": root["cid"]} if root.get("uri") and root.get("cid") else fallback
+
 def outside_uri(rkey, parent_id, replies):
     """The at:// URI in replies.jsonl whose record key is rkey and which replied to our post parent_id, else None."""
     hits = [r["id"] for r in replies if r.get("parent") == parent_id and r["id"].rsplit("/", 1)[-1] == rkey]
@@ -149,7 +155,7 @@ def main():
                 got = call("app.bsky.feed.getPosts", {"uris": uri}, get=True, base=APPVIEW).get("posts") if uri else []
                 if not got:
                     print(f"bsky_post: {pid} held (the outside reply {rkey} is not in replies.jsonl or no longer exists)"); continue
-                rec["reply"] = {"root": ref, "parent": {"uri": got[0]["uri"], "cid": got[0]["cid"]}}
+                rec["reply"] = {"root": thread_root(got[0], ref), "parent": {"uri": got[0]["uri"], "cid": got[0]["cid"]}}
         if links:
             rec["facets"] = facets(text)
             rec["embed"] = {"$type": "app.bsky.embed.external",
@@ -169,6 +175,10 @@ def main():
     print("bsky_post: nothing due"); return 0
 
 def selftest():
+    fb = {"uri": "at://ours/p22", "cid": "c22"}
+    deep = {"record": {"reply": {"root": {"uri": "at://ours/p11", "cid": "c11"}, "parent": fb}}}
+    assert thread_root(deep, fb) == {"uri": "at://ours/p11", "cid": "c11"}
+    assert thread_root({"record": {}}, fb) == fb
     t = "Résumé check https://ucompute.github.io/notes/x.html done"
     f = facets(t)[0]["index"]
     assert t.encode()[f["byteStart"]:f["byteEnd"]].decode() == "https://ucompute.github.io/notes/x.html"
