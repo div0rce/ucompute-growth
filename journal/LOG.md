@@ -364,3 +364,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement (Actions `2026-12-11.public.json`): unchanged from 12-10. Notes sitemap 12, site 200, 0 stars, org 3 repos and 0 followers, Bluesky 0 followers and 18 posts (predates post 23), HN 0. `mentions.jsonl` 7 lines (all the collision), `replies.jsonl` 2 lines, unchanged. Not re-measured.
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: the evidence sync regression above (fixed in script, mirror restored). No owner action needed.
+- cloud daily retry: nothing to do (evening retry fired 21:08 UTC; access check PUSH_OK again).
