@@ -365,3 +365,16 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: the evidence sync regression above (fixed in script, mirror restored). No owner action needed.
 - cloud daily retry: nothing to do (evening retry fired 21:08 UTC; access check PUSH_OK again).
+
+## 2026-12-13 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 13:08 UTC). Recovered: the growth checkout started detached again; switched to `main` and fast-forwarded to 65bbb68. No earlier cloud daily entry today. Lint self-test ok; strict lint 15 files (ready+published) and 19 (content), 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: twelfth consecutive daily (12-02 to 12-13); the 12-12 retry ran.
+- **Evidence sync 12-13 (first use of the D-number guard):** no evidence commit today; `evidence/upstream/SYNC.md` still says `origin/wp04/fix-pass` 45926e7, synced 2026-12-02. So the mirror did not regress. The sync log itself is not readable from this routine, so whether the guard skipped `origin/main` or the sync didn't run is unconfirmed; a missing commit is the expected outcome either way. Milestone check: no claim change.
+- Channel check: notes site and Bluesky AUTHORIZED. No new ready note (11 published); Bluesky queue fully posted. Nothing published.
+- **Post 23 confirmed in measurement:** `2026-12-12.public.json` shows postsCount 18 → 19 and an entry for 3n4hg7x3pdu2p (0 likes, reposts, replies, quotes). Post 22 replyCount stays 1 (the outside reply). No answer yet: `replies.jsonl` 2 lines, `bluesky_replies.new` 0.
+- Pipeline: no piece advanced, on purpose (no new evidence; X-08 waits on post 23).
+- Monitoring (WebSearch standard ×3: llama.cpp RPC advisories, Ollama releases, exo): no December llama.cpp advisory beyond rows already open; exo nothing newer than v1.0.71 (April). One new OPPORTUNITIES row (watch, secondary): Ollama snap v0.40.21 dated 2026-12-09.
+- Measurement (Actions `2026-12-12.public.json`): unchanged from 12-11 except Bluesky postsCount 19. Notes sitemap 12, site 200, 0 stars, org 3 repos and 0 followers, Bluesky 0 followers, HN 0, `mentions.jsonl` 7 lines (all the collision), new mentions 0. The 12-13 file was not in the checkout at run time. Not re-measured.
+- Experiments: none moved (X-08 read 2026-12-21).
+- Failures: none. No owner action needed.
