@@ -378,3 +378,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement (Actions `2026-12-12.public.json`): unchanged from 12-11 except Bluesky postsCount 19. Notes sitemap 12, site 200, 0 stars, org 3 repos and 0 followers, Bluesky 0 followers, HN 0, `mentions.jsonl` 7 lines (all the collision), new mentions 0. The 12-13 file was not in the checkout at run time. Not re-measured.
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none. No owner action needed.
+- cloud daily retry: nothing to do (evening retry fired 21:08 UTC; access check PUSH_OK again).
