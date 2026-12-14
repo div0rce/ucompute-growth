@@ -379,3 +379,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none. No owner action needed.
 - cloud daily retry: nothing to do (evening retry fired 21:08 UTC; access check PUSH_OK again).
+
+## 2026-12-14 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 13:08 UTC). Recovered: growth on `main`, fast-forwarded to b7e650b; no earlier cloud daily entry today. Lint self-test ok; strict lint 15 files (ready+published) and 19 (content), 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: thirteenth consecutive daily (12-02 to 12-14); the 12-13 retry ran.
+- Evidence sync: no evidence commit 12-13 or 12-14; `SYNC.md` still `origin/wp04/fix-pass` 45926e7, synced 2026-12-02. Mirror held at D-037 for the second day. Milestone check: no claim change.
+- Channel check: notes site and Bluesky AUTHORIZED. No new ready note (11 published); Bluesky queue fully posted. Nothing published.
+- Pipeline: no piece advanced, on purpose (no new evidence; post 23 unanswered).
+- Monitoring (WebSearch standard ×3: llama.cpp RPC advisories, Ollama releases, exo): nothing dated December beyond the open rows (Ollama snap v0.40.21 already recorded; exo still v1.0.69/71). One new OPPORTUNITIES row (watch, secondary): CVE-2026-34159, RPC backend RCE before b8492; pin b11609 past the fix by number; added to the local advisory list.
+- Measurement (Actions `2026-12-13.public.json`): identical to 12-12 except date and `last_cloud_daily`. Notes sitemap 12, 0 stars, 0 followers, Bluesky 19 posts, HN 0; `mentions.jsonl` 7 lines (all the collision); `replies.jsonl` 2 lines, no answer to post 23. Not re-measured.
+- Experiments: none moved (X-08 read 2026-12-21).
+- Failures: none. No owner action needed. Weekly W51 is today's 14:00 UTC weekly routine, not this run.

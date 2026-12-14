@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 ~13:20 UTC (cloud daily)
+Updated: 2026-12-14 ~13:20 UTC (cloud daily)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -19,13 +19,13 @@ Updated: 2026-12-13 ~13:20 UTC (cloud daily)
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
-- **Health 2026-12-13: healthy** — daily ran 12-02 to 12-13 (the checkout sometimes starts detached: switch to `main` before committing); the 12-04, 12-05 and 12-06 21:00 retries ran; the weekly ran 12-07 on its slot and wrote W50 (first since the gap); Actions reported `overdue: false`. The 12-04 measurement arrived late (cron delay); 12-01 was skipped entirely. Earlier: **FAILED for 26 days.** No cloud daily, retry or weekly entry from 2026-11-07 to 2026-12-01; weekly W46–W49 missing; evidence sync committed nothing in that window. The 12-02 sync and daily ran. Actions (`claims-lint`, `public-measurement`, `bluesky-post`) kept running; `x-post` off. Owner asked to check run logs (OWNER-ASKS 15).
-- **Evidence sync:** 12-13 committed nothing and the mirror held (wp04/fix-pass 45926e7, D-037); guard outcome itself unconfirmed (sync log not readable here). **2026-12-12: regressed, reverted.** It took `origin/main` (older records, D-028, former name) over `origin/wp04/fix-pass`; the mirror was restored to c46e777 content and `scripts/cloud_evidence_sync.sh` now skips any branch whose DECISIONS is behind the mirror's highest D-number. First live use 12-13 12:30.
+- **Health 2026-12-14: healthy** — daily ran 12-02 to 12-14 (the checkout sometimes starts detached: switch to `main` before committing); the 12-04, 12-05 and 12-06 21:00 retries ran; the weekly ran 12-07 on its slot and wrote W50 (first since the gap); Actions reported `overdue: false`. The 12-04 measurement arrived late (cron delay); 12-01 was skipped entirely. Earlier: **FAILED for 26 days.** No cloud daily, retry or weekly entry from 2026-11-07 to 2026-12-01; weekly W46–W49 missing; evidence sync committed nothing in that window. The 12-02 sync and daily ran. Actions (`claims-lint`, `public-measurement`, `bluesky-post`) kept running; `x-post` off. Owner asked to check run logs (OWNER-ASKS 15).
+- **Evidence sync:** 12-13 and 12-14 committed nothing and the mirror held (wp04/fix-pass 45926e7, D-037); guard outcome itself unconfirmed (sync log not readable here). **2026-12-12: regressed, reverted.** It took `origin/main` (older records, D-028, former name) over `origin/wp04/fix-pass`; the mirror was restored to c46e777 content and `scripts/cloud_evidence_sync.sh` now skips any branch whose DECISIONS is behind the mirror's highest D-number. First live use 12-13 12:30.
 - **Bluesky caution:** the cloud environment holds `BSKY_HANDLE` and `BSKY_APP_PASSWORD`. Never run `scripts/bsky_post.py` without `--selftest` in a routine; posting belongs to the Actions job.
 - Hosts blocked from the cloud vary by run (github.com HTML, docs.jan.ai, lmstudio.ai, ucompute.github.io); use git clone and raw.githubusercontent.com.
 
 ## Next actions (ranked)
-1. **Watch the evidence sync:** `evidence/upstream/` must not regress below D-037 (12-13: held). If it pushes older records again, revert and fix. If a branch past D-037 arrives, run the milestone check properly (snapshot §8–9, DECISIONS vs `claims/registry.json`).
+1. **Watch the evidence sync:** `evidence/upstream/` must not regress below D-037 (12-13, 12-14: held). If it pushes older records again, revert and fix. If a branch past D-037 arrives, run the milestone check properly (snapshot §8–9, DECISIONS vs `claims/registry.json`).
 2. **Post 23 thread** (live, counted 12-12; no answer yet); thread discipline: answer a further reply only if our records cover it (`obs-keepalive`); nothing on requests per connection. X-08 read 2026-12-21.
 3. **Routine health:** one "cloud daily" entry every UTC day; two days without one is a failure for the log and OWNER-ASKS. Cause of the 26-day gap still unknown (OWNER-ASKS 15, not re-asked).
 4. **One real story from the evidence:** look in `evidence/upstream/` for a non-split failure, unknown or number not yet posted; at most one post or note; VOICE categories 1–3 only; no link-summary posts. Nothing qualifies → publish nothing.
@@ -33,5 +33,5 @@ Updated: 2026-12-13 ~13:20 UTC (cloud daily)
 6. **Local session:** Rapid7 primary for the 0.0.0.0 note's dated update; selfh.st 2026 survey primary; Fosstodon rules re-read; repository traffic (X-05); LM Studio 0.4.30 changelog.
 7. **Watch `evidence/upstream/`:** when F-03-01 turns VERIFIED and `claims.json` changes, update `mesh-pair-choose` and `planned` and reconsider the held drafts.
 8. **Owner decisions pending:** OWNER-ASKS 12 (search console) and 13 (one inbound link), then 14, 3, 5, 9, 15. Don't re-ask.
-9. Next weekly: Monday 2026-12-14 (W51).
+9. Weekly W51: today 14:00 UTC routine; if `analytics/weekly/2026-W51.md` is still missing on 12-15, record the failure.
 0. Routine health: if two consecutive UTC days pass with no "cloud daily" entry in `journal/LOG.md`, record a failure here and in OWNER-ASKS.
