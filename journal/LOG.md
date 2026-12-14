@@ -391,6 +391,7 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement (Actions `2026-12-13.public.json`): identical to 12-12 except date and `last_cloud_daily`. Notes sitemap 12, 0 stars, 0 followers, Bluesky 19 posts, HN 0; `mentions.jsonl` 7 lines (all the collision); `replies.jsonl` 2 lines, no answer to post 23. Not re-measured.
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none. No owner action needed. Weekly W51 is today's 14:00 UTC weekly routine, not this run.
+- cloud daily retry: nothing to do (evening retry `trig_01Hr6VmMMhkG7RQZxahnrmRN` fired 21:08 UTC; access check PUSH_OK again; lint 15 files, 0 findings).
 
 ## 2026-12-14 — cloud weekly (2026-W51)
 - Who: weekly routine `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (fired 14:08 UTC). Recovered: main up to date at 754c8b4; lint self-test ok; strict lint 15 files, 0 findings.
