@@ -87,3 +87,29 @@ Fresh subagent, primary sources only: `git ls-remote --tags`, blobless shallow c
 Implications: positioning holds (lead with default-deny and the prompt-free audit log), with less margin; the "complete trust lifecycle" framing (pair → allow → audit → revoke) matters more than any single property. Never call a competitor insecure. For the advisory task: llama.cpp now documents macOS RDMA, so "the shipped engine probably does not build RDMA" needs checking against Engineering's build flags, not assumption; and the 12-03 alloc_size fix ("overrunning the server-side compute buffer") is a candidate primary for the VulnCheck "RPC copy tensor" title (unconfirmed).
 
 - 2026-12-07 (cloud weekly W50): section above added; revoke and pairing verdicts broadened to parity with LocalAI; default-deny and audit verdicts unchanged with a watch on Mesh LLM.
+
+## Re-check 2026-12-14 (cloud weekly W51)
+Fresh subagent, primary sources only (`git ls-remote --tags`, blobless clones with `git log --since=2026-12-07`, no code run; raw READMEs and docs; WebFetch of GitHub /releases and /security/advisories). Release pages show no year; the year comes from tag commit dates. The key Mesh LLM quote was re-read by the weekly itself at `raw.githubusercontent.com/Mesh-LLM/mesh-llm/v0.80.0/mesh/docs/LOGGING.md` (lines 33, 45, 53).
+
+| Project | Latest release | Change since 2026-12-07 (their words where quoted) |
+|---|---|---|
+| NVIDIA PAIR | v1.1.1 (unchanged) | Main 12-11 (#258): "The inviting node now closes a pairing invitation after three incorrect PIN proofs." Nothing on audit, allowlist or bind |
+| Mesh LLM | **v0.81.0, 11 Dec** | Stable now includes "Set persistent trust policies and preserve auth audit records (#2948)", "audit peer models with CommitLLM (#2981)". Trust policy **still off by default** (MESHES.md: "The default trust policy is `off`"). **Missed on 12-07: a request ledger that keeps no bodies by default, shipped since v0.80.0** (`mesh/docs/LOGGING.md`): "`metadata_only` is the default capture mode. It records no request or response body"; request callers `local_http`, `remote_quic_http`, `relay`, with `callerEndpointId` and `callerAddr`. It records requests a node **receives**, including from remote peers. Main: plugin deny reason `plugin_policy_denied` visible to the caller; log store bounded to "36 h / 100,000 rows by default" |
+| exo | v1.0.71 (unchanged) | No commits since 2026-11-06 |
+| Ollama | **v0.40.22** (tag commit 2026-12-10; release page says "05 Dec", conflict, date **unverified**) | Nothing on auth, bind, distributed or audit; "Malformed registry responses can no longer crash the server". v0.40.21 confirmed (tag commit 12-03, page "04 Dec") |
+| llama.cpp | **b13267** (tag commit 2026-12-14); semver v1.1.1 | RPC README warning unchanged ("fragile and insecure… Never run the RPC server on an open network or in a sensitive environment!"). RPC commits: b03a763 (12-10) "rpc : do not run custom ops on the server" (message: the CPU backend read a string "at a client address: the server crashed"); de96f03 (12-08) stale graph-uid cache fix. No new GHSA (pages 1 and 2). No commit or GHSA mentions "copy tensor", "oversized", "recv msg", CVE-2026-86317, -118375, -107183 or -34159: all **unverified** |
+| LocalAI | v5.2.0 (unchanged) | Main 12-08 to 12-12: "bind relay tokens to the current relay host", "keep each peer in one tenant". No request audit log found |
+| Jan | v0.8.8 (unchanged) | **Still no patched release** for the 29 Oct advisories (all 10 on page 1 show none); no commits since 2026-11-18 |
+| LM Studio LM Link | **unverified** | lmstudio.ai blocked (`curl: (56) CONNECT tunnel failed, response 403`; WebFetch `getaddrinfo ENOTFOUND lmstudio.ai`) |
+
+**Verdicts as of 2026-12-14:**
+| Property | Verdict | Change |
+|---|---|---|
+| Default local-only policy (off-device requests refused until allowed per device) | Still differentiated **as a default**; Mesh LLM's allowlist is in stable v0.81.0 but off by default | Unchanged, narrowing |
+| Audit log of off-device requests without prompt text | **No longer differentiated as stated.** Mesh LLM has shipped (v0.80.0, 16 Nov) a request log with no bodies by default that records requests arriving from remote peers. What remains unmatched in what we found: a log on the **sending** device of which requests left it, by default, with no prompts. Whether that distinction holds against Mesh's `relay` rows and receipts needs a careful read before anyone leans on it | **Weakened** (our 12-07 verdict was wrong: the doc was already in v0.80.0) |
+| Per-device revoke; authenticated pairing | Parity (PAIR, LocalAI, Mesh LLM); PAIR adds a PIN attempt limit | Unchanged |
+| Whole request on one device | Category | — |
+
+Candidate primary for the advisory task: llama.cpp b03a763 (12-10), a server crash on a read at a client-supplied address via custom ops, not linked to any CVE here. Pin b11609 predates it by number.
+
+- 2026-12-14 (cloud weekly W51): section above added; audit-log verdict weakened and the 12-07 miss recorded; default-deny verdict unchanged.

@@ -492,3 +492,12 @@ Evidence gathered and what it changed:
 - **Homelab / self-hosting (§1, §3.1):** the selfh.st 2026 survey results were reportedly published 2026-11-12 with 6,221 respondents and a first AI section (about 60% use AI, per a secondary report: https://tproger.ru/news/opros-6221-self-hostera-forgejo-obowyol-gitea-a-ii-ispolzuyut-6). **Unverified:** `selfh.st` → `getaddrinfo ENOTFOUND` from the cloud. No status change; a local session reads the primary before the homelab audience is re-scored.
 - **Name collision (new, all channels):** "uCompute Junior", an unrelated open-hardware board covered by Hackaday on 2026-11-27, now owns the exact-match term on Bluesky. Measurement labels it; content never comments on that project.
 - **Reddit, Lemmy, Hacker News, Lobsters, Product Hunt and the rest:** no new evidence; nothing is publicly usable, so every release-gated row stays gated.
+
+## 16. Weekly review 2026-W51 (2026-12-14, cloud weekly)
+
+Evidence gathered and what it changed:
+- **Bluesky (§5):** guidelines unchanged ("Last Updated: September 19, 2025", re-read today). Activity: 2 replies posted in our own thread; the only outside voice is one probable automated product account. Fit unchanged: weakest audience of the automated channels; keep at low volume, evidence-only.
+- **GitHub surfaces (§9):** the owner's public repository gained a README on 2026-12-12 that points at the development repository, which appears publicly readable. If the owner confirms the source is deliberately public (OWNER-ASKS 16), §9's contributor surfaces (Discussions, issue templates, good-first-issue labels) become relevant. They belong to Engineering and the owner, and Growth only proposes. No change until confirmed.
+- **Hacker News (§1), Reddit (§2):** the "something to try" condition may change with source visibility. Both stay human-only and gated until the records confirm it.
+- **Fosstodon (§4.1), dev.to (§6.1), Lemmy, Discord, newsletters:** no new evidence this week; unchanged.
+- **Name collision:** unchanged (5 labelled lines, no new ones).

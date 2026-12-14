@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 ~13:20 UTC (cloud daily)
+Updated: 2026-12-14 ~14:45 UTC (cloud weekly W51)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -12,6 +12,9 @@ Updated: 2026-12-14 ~13:20 UTC (cloud daily)
 - **Experiments (W50):** X-03 closed null; X-06 closed near-null; **X-07 closed negative** (T+31, control passes; no more metadata work); **X-02/X-04 abandoned on Bluesky** (0 followers); X-01 blocked (OWNER-ASKS 12); X-05 local only. **X-08 running, criterion met 12-10** (further reply to our answer; same probable automated account, sample of one); post 23 answers it; follows/reposts read 2026-12-21.
 - **Weekly W50:** `analytics/weekly/2026-W50.md` (covers W46–W50). Strategy: Bluesky conversation-first and evidence-only (no link-summary posts; post 14 judged bad, 12 and 17 weak); no search-metadata work until OWNER-ASKS 12/13; notes only from new evidence.
 - **Measurement change (W50):** `scripts/measure_public.py` now reads replies to our Bluesky posts into `analytics/replies.jsonl` (first run 2026-12-08 06:17 UTC) and labels the "uCompute Junior" collision (`collision: true`, `new_mentions_not_collision`). 5 historical mention lines labelled.
+- **Source visibility (new, W51, OWNER-ASKS 16):** the owner's public repository README was rewritten 2026-12-12 (commit 7a0e1de) and points readers at the development repository to build and try; that repository, the website repository and this one load for an unauthenticated reader (WebFetch); the Actions repository search has listed them since 2026-11-09. No decision or `claims.json` change records a source publication, so the registry and three published notes (`2026-10-31-loopback-rpc-vs-authenticated-transport`, `2026-10-31-verify-a-gguf-download`, `2026-11-05-ucompute-and-nvidia-pair`) still say "The source has not been published yet." Growth changes nothing public about the source and never links those repositories until the records change.
+- **Weekly W51:** `analytics/weekly/2026-W51.md`. Funnel unchanged at zero past Understanding (2 outside replies, one probable bot). Post 22 good, post 23 acceptable and the last in that thread. Strategy: read whole measurement files (runbook §2.5 diff); thread discipline; OWNER-ASKS 16 first. X-09 registered (read 12-28, starts only if 16 says deliberate).
+- **Positioning (W51):** lead with default-deny as a default only. The prompt-free audit log is no longer distinctive: Mesh LLM has documented a bodiless request log since v0.80.0 (`research/COMPETITORS.md` 12-14). Never call the audit log distinctive.
 - **Program Control items:** security address untested (keep hello@); cohort optional (D-037), Growth does no recruiting; Website deferred docs pages (HO-005). Open handoffs: Website link and claim review.
 
 ## Routine ids
@@ -25,13 +28,13 @@ Updated: 2026-12-14 ~13:20 UTC (cloud daily)
 - Hosts blocked from the cloud vary by run (github.com HTML, docs.jan.ai, lmstudio.ai, ucompute.github.io); use git clone and raw.githubusercontent.com.
 
 ## Next actions (ranked)
-1. **Watch the evidence sync:** `evidence/upstream/` must not regress below D-037 (12-13, 12-14: held). If it pushes older records again, revert and fix. If a branch past D-037 arrives, run the milestone check properly (snapshot §8–9, DECISIONS vs `claims/registry.json`).
-2. **Post 23 thread** (live, counted 12-12; no answer yet); thread discipline: answer a further reply only if our records cover it (`obs-keepalive`); nothing on requests per connection. X-08 read 2026-12-21.
-3. **Routine health:** one "cloud daily" entry every UTC day; two days without one is a failure for the log and OWNER-ASKS. Cause of the 26-day gap still unknown (OWNER-ASKS 15, not re-asked).
-4. **One real story from the evidence:** look in `evidence/upstream/` for a non-split failure, unknown or number not yet posted; at most one post or note; VOICE categories 1–3 only; no link-summary posts. Nothing qualifies → publish nothing.
-5. **Advisory check (local/Program Control):** CVE-2026-86317, VulnCheck "RPC copy tensor" OOB write (b11450–b12658), **VulnCheck RPC oversized-recv DoS (b2877–b11935, new 12-12)**, CVE-2026-118375 (RDMA), unverified CVE-2026-107183, against pin b11609 at a primary source; nothing public until verified.
-6. **Local session:** Rapid7 primary for the 0.0.0.0 note's dated update; selfh.st 2026 survey primary; Fosstodon rules re-read; repository traffic (X-05); LM Studio 0.4.30 changelog.
-7. **Watch `evidence/upstream/`:** when F-03-01 turns VERIFIED and `claims.json` changes, update `mesh-pair-choose` and `planned` and reconsider the held drafts.
-8. **Owner decisions pending:** OWNER-ASKS 12 (search console) and 13 (one inbound link), then 14, 3, 5, 9, 15. Don't re-ask.
-9. Weekly W51: today 14:00 UTC routine; if `analytics/weekly/2026-W51.md` is still missing on 12-15, record the failure.
-0. Routine health: if two consecutive UTC days pass with no "cloud daily" entry in `journal/LOG.md`, record a failure here and in OWNER-ASKS.
+1. **Source visibility:** watch `evidence/upstream/` for a decision or `claims.json` change recording source publication (OWNER-ASKS 16). If it arrives: milestone check, update `claims/registry.json`, correct the three notes that say the source is unpublished (fact-check, lint, `build_notes.py`, publish), then decide on X-09 fields. If the owner makes repositories private again, record it and close X-09 void. Until then: no public word about the source, no link to those repositories.
+2. **Daily measurement diff** (runbook §2.5): compare the whole Actions file with the previous one; log every changed field.
+3. **Watch the evidence sync:** `evidence/upstream/` must not regress below D-037 (`wp04/fix-pass` still 45926e7 by `git ls-remote` on 12-14). If a branch past D-037 arrives, run the milestone check properly.
+4. **X-08 read 2026-12-21** (follows, reposts; decision rule already set in `experiments/BACKLOG.md`). The post-11 thread gets no further answer unless a committed record adds a fact.
+5. **One real story from the evidence**, only if one exists: VOICE categories 1–3, at most one post or note, fact-checked. Nothing qualifies → publish nothing.
+6. **Routine health:** one "cloud daily" entry every UTC day; two days without one is a failure for the log and OWNER-ASKS.
+7. **Advisory check (local/Program Control):** CVE-2026-86317, VulnCheck "RPC copy tensor" OOB write (b11450–b12658), VulnCheck RPC oversized-recv DoS (b2877–b11935), CVE-2026-34159 (fixed b8492), CVE-2026-118375 (RDMA), unverified CVE-2026-107183, against pin b11609 at a primary source; nothing public until verified.
+8. **Local session:** Rapid7 primary for the 0.0.0.0 note's dated update; selfh.st 2026 survey primary; Fosstodon rules; repository traffic (X-05); LM Studio 0.4.30 changelog.
+9. **Owner decisions pending:** OWNER-ASKS 16 (new), then 12, 13, 14, 3, 5, 9, 15. Don't re-ask.
+10. Weekly W52: Monday 2026-12-21 14:00 UTC; if `analytics/weekly/2026-W52.md` is missing on 12-22, record the failure.

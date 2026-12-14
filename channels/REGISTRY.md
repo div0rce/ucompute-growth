@@ -69,3 +69,12 @@ Success here is developers who read, reply, follow, contribute or try the produc
 2. Check the channel's rule row in `distribution/COMMUNITIES.md` (frequency, disclosure, format).
 3. Publish; record the URL, timestamp, channel and piece id in `content/published/INDEX.md` and `journal/LOG.md`; move the file to `content/published/`.
 4. Schedule the measurement check in `analytics/` (7 and 30 days).
+
+## Weekly review 2026-W51 (2026-12-14, cloud weekly)
+- **AUTHORIZED rows checked:** GitHub organization `ucompute` (grant basis quoted in its row) and Bluesky `@ucompute.org` (owner's grant of 2026-11-01 quoted verbatim). Both stay AUTHORIZED; no other row has an owner grant.
+- **Bluesky:** guidelines re-read 2026-12-14 (https://bsky.social/about/support/community-guidelines): still "Last Updated: September 19, 2025"; no bot-specific rule. Activity: posts 22 and 23 (replies in our own thread), 19 posts, 0 followers, 0 follows; 2 outside replies, both from one probable automated product account. Call unchanged: **keep, low volume, evidence-only**; stop a thread when our records have nothing new to add.
+- **GitHub organization / notes site:** no publication; 0 stars, watchers, forks, followers; still absent from search (control passing). Keep.
+- **GitHub public repository (HANDOFF row): evidence changed, status unchanged.** The owner rewrote its README on 2026-12-12 (one commit, read by shallow clone): it now carries a README as well as the LICENSE, points readers at the development repository to build and try, and names the person behind the project. The development repository appears publicly readable (unauthenticated WebFetch loads it; the Actions repository search has listed it since 2026-11-09). Whether this is the B-007 source publication is unknown to Growth (no decision in `evidence/upstream/`), so the row stays HANDOFF and Growth still never pushes there. The rule "content must not link it" stands until the records say the source is published (OWNER-ASKS 16).
+- **Mastodon (Fosstodon), dev.to:** not re-read this week (blocked from the cloud last week; no new reason to retry). PREREQUISITE unchanged.
+- **X:** built and off (OWNER-ASKS 14). Unchanged.
+- **Hacker News, Reddit and other release-gated rows:** unchanged. If the source is confirmed public, Show HN's "something to try" condition may be met by building from source; that is a human submission and the owner's call, and nothing changes here until the records confirm it.

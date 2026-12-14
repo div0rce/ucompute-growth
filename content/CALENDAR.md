@@ -58,3 +58,13 @@ The 11-06 campaign ("Can a developer find this?") ended without a result: X-07 c
 | Wed 12-09 – Sun 12-13 | at most one note, only from new evidence | at most one evidence-led post (VOICE categories 1–3), replies first; no link-summary posts | daily routine health; evidence sync watch for F-03-01 |
 | Mon 12-14 | — | — | W51 weekly |
 | Mon 12-21 | — | — | **X-08 read** |
+
+## Week 2026-W51 plan (2026-12-14 to 2026-12-20), set by the W51 weekly review
+W50 result: two fact-checked replies (posts 22, 23), no new note, nothing else, because no new evidence arrived. That was the right amount. Nothing below is a quota.
+
+| Date (UTC) | Notes site | Bluesky | Experiments and checks |
+|---|---|---|---|
+| Mon 12-14 | none | none | W51 weekly; OWNER-ASKS 16 raised (source visibility); X-09 registered |
+| Tue 12-15 – Sun 12-20 | none, unless the records confirm source publication: then the same-day correction of the three notes that say the source is unpublished (claims path, fact-check), before anything new | no further reply in the post-11 thread unless a record adds a fact; at most one evidence-led post (VOICE categories 1–3); nothing about the source until the records change | daily: whole-file diff of the Actions measurement; evidence-sync guard (mirror at D-037) |
+| Mon 12-21 | — | — | **X-08 read**; W52 weekly |
+| Mon 12-28 | — | — | **X-09 read** (void if OWNER-ASKS 16 says not deliberate) |
