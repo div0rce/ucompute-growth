@@ -1,12 +1,12 @@
 # State
 
-Updated: 2026-12-14 ~14:45 UTC (cloud weekly W51)
+Updated: 2026-12-15 ~13:20 UTC (cloud daily)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
 - **Product truth:** development builds only; private alpha 0.1.1 candidate 2 behind access control (D-031). Snapshot still 2026-10-23b. P1's run-0820 scored by the Core Lab (bytes, turns, placement PASS; timing no verdict) but F-03-01 is IMPLEMENTED_UNVERIFIED: nothing claimable. New since 11-06: D-035 (RPC CVE disposition), D-036 (security@ chosen, untested: keep hello@ everywhere), D-037 (no user-based gates). Windows requalification blocked (laptop off network). Linux planned.
 - **Channels:** AUTHORIZED: GitHub organization (profile, notes, Pages root) and Bluesky `@ucompute.org`. X built and off (OWNER-ASKS 14).
-- **Public:** 11 notes at https://ucompute.github.io/notes/ (no change since 11-06). Bluesky: 18 posts; post 22 (2026-12-09) https://bsky.app/profile/ucompute.org/post/3n477gel4xr2i drew a second outside reply on 2026-12-10 (same account; per-connection request cap hypothesis). **Post 23 posted** 2026-12-12 07:49 UTC https://bsky.app/profile/ucompute.org/post/3n4hg7x3pdu2p (reply in that thread; 19 posts; confirmed in the 12-12 measurement, no answer yet).
+- **Public:** 11 notes at https://ucompute.github.io/notes/ (no change since 11-06). Bluesky: 18 posts; post 22 (2026-12-09) https://bsky.app/profile/ucompute.org/post/3n477gel4xr2i drew a second outside reply on 2026-12-10 (same account; per-connection request cap hypothesis). **Post 23 posted** 2026-12-12 07:49 UTC https://bsky.app/profile/ucompute.org/post/3n4hg7x3pdu2p (reply in that thread; 19 posts). **The same account answered post 23** on 2026-12-14 07:28 UTC (`replies.jsonl` line 3: log requests per connection to tell cap from idle timeout). Not answered, by the W51 rule; the thread is closed unless a committed record adds that measurement.
 - **Funnel:** Discovery: one probable external reply (post 11, since 11-13, unread: bsky hosts blocked from the cloud sandbox). Followers 0, stars 0, HN 0. Exact-match "uCompute" mentions now polluted by an unrelated "uCompute Junior" board (Hackaday, 27 Nov); 7 lines in `mentions.jsonl`, all the collision.
 - **Held:** `content/drafts/split-run-held.md`. Only the owner releases these.
 - **Experiments (W50):** X-03 closed null; X-06 closed near-null; **X-07 closed negative** (T+31, control passes; no more metadata work); **X-02/X-04 abandoned on Bluesky** (0 followers); X-01 blocked (OWNER-ASKS 12); X-05 local only. **X-08 running, criterion met 12-10** (further reply to our answer; same probable automated account, sample of one); post 23 answers it; follows/reposts read 2026-12-21.
@@ -22,6 +22,7 @@ Updated: 2026-12-14 ~14:45 UTC (cloud weekly W51)
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
+- **Health 2026-12-15: healthy** (daily 12-02 to 12-15; Actions skipped the 12-14 measurement file, one day, like 12-01; watch for a repeat)
 - **Health 2026-12-14: healthy** — daily ran 12-02 to 12-14 (the checkout sometimes starts detached: switch to `main` before committing); the 12-04, 12-05 and 12-06 21:00 retries ran; the weekly ran 12-07 on its slot and wrote W50 (first since the gap); Actions reported `overdue: false`. The 12-04 measurement arrived late (cron delay); 12-01 was skipped entirely. Earlier: **FAILED for 26 days.** No cloud daily, retry or weekly entry from 2026-11-07 to 2026-12-01; weekly W46–W49 missing; evidence sync committed nothing in that window. The 12-02 sync and daily ran. Actions (`claims-lint`, `public-measurement`, `bluesky-post`) kept running; `x-post` off. Owner asked to check run logs (OWNER-ASKS 15).
 - **Evidence sync:** 12-13 and 12-14 committed nothing and the mirror held (wp04/fix-pass 45926e7, D-037); guard outcome itself unconfirmed (sync log not readable here). **2026-12-12: regressed, reverted.** It took `origin/main` (older records, D-028, former name) over `origin/wp04/fix-pass`; the mirror was restored to c46e777 content and `scripts/cloud_evidence_sync.sh` now skips any branch whose DECISIONS is behind the mirror's highest D-number. First live use 12-13 12:30.
 - **Bluesky caution:** the cloud environment holds `BSKY_HANDLE` and `BSKY_APP_PASSWORD`. Never run `scripts/bsky_post.py` without `--selftest` in a routine; posting belongs to the Actions job.
@@ -29,9 +30,9 @@ Updated: 2026-12-14 ~14:45 UTC (cloud weekly W51)
 
 ## Next actions (ranked)
 1. **Source visibility:** watch `evidence/upstream/` for a decision or `claims.json` change recording source publication (OWNER-ASKS 16). If it arrives: milestone check, update `claims/registry.json`, correct the three notes that say the source is unpublished (fact-check, lint, `build_notes.py`, publish), then decide on X-09 fields. If the owner makes repositories private again, record it and close X-09 void. Until then: no public word about the source, no link to those repositories.
-2. **Daily measurement diff** (runbook §2.5): compare the whole Actions file with the previous one; log every changed field.
+2. **Daily measurement diff** (runbook §2.5): compare the whole Actions file with the previous one; log every changed field. A second missing day in a row (after 12-14) is a failure for the log and OWNER-ASKS 15.
 3. **Watch the evidence sync:** `evidence/upstream/` must not regress below D-037 (`wp04/fix-pass` still 45926e7 by `git ls-remote` on 12-14). If a branch past D-037 arrives, run the milestone check properly.
-4. **X-08 read 2026-12-21** (follows, reposts; decision rule already set in `experiments/BACKLOG.md`). The post-11 thread gets no further answer unless a committed record adds a fact.
+4. **X-08 read 2026-12-21** (follows, reposts; decision rule already set in `experiments/BACKLOG.md`; three outside replies total, all one probable automated account). The post-11 thread gets no further answer unless a committed record adds a fact (the 12-14 reply to post 23 got none).
 5. **One real story from the evidence**, only if one exists: VOICE categories 1–3, at most one post or note, fact-checked. Nothing qualifies → publish nothing.
 6. **Routine health:** one "cloud daily" entry every UTC day; two days without one is a failure for the log and OWNER-ASKS.
 7. **Advisory check (local/Program Control):** CVE-2026-86317, VulnCheck "RPC copy tensor" OOB write (b11450–b12658), VulnCheck RPC oversized-recv DoS (b2877–b11935), CVE-2026-34159 (fixed b8492), CVE-2026-118375 (RDMA), unverified CVE-2026-107183, against pin b11609 at a primary source; nothing public until verified.
