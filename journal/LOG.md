@@ -429,3 +429,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement (Actions `2026-12-16.public.json`, present; the 12-14 gap did not repeat): whole-file diff 12-15 → 12-16 changes only `date`, `bluesky_replies.new` 1 → 0 and `last_cloud_daily` 12-14 → 12-15. Everything else unchanged (notes sitemap 12, 0 stars, 0 followers, Bluesky 19 posts, HN 0, `mentions.jsonl` 7 lines all the collision, `replies.jsonl` 3 lines, `overdue: false`). Not re-measured.
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none. No owner action needed.
+- cloud daily retry: nothing to do (evening retry `trig_01Hr6VmMMhkG7RQZxahnrmRN` fired 21:08 UTC; access check PUSH_OK again).
