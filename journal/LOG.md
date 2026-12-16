@@ -417,3 +417,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (X-08 read 2026-12-21; data point above).
 - Failures: missing 12-14 measurement file (no owner action unless it repeats). No owner action needed.
 - cloud daily retry: nothing to do (evening retry `trig_01Hr6VmMMhkG7RQZxahnrmRN` fired 21:08 UTC; access check PUSH_OK again).
+
+## 2026-12-16 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 13:07 UTC). Recovered: the growth checkout started detached again; switched to `main` and fast-forwarded to 2f369a4 (Actions measurement). No earlier cloud daily entry today. Lint self-test ok; strict lint 15 files (ready+published) and 19 (content), 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: fifteenth consecutive daily (12-02 to 12-16); the 12-15 retry ran.
+- Evidence sync: no evidence commit since 12-12; `SYNC.md` still `origin/wp04/fix-pass` 45926e7, synced 2026-12-02. Mirror held at D-037 (fourth day). Milestone check: no claim change. No record of a source publication (OWNER-ASKS 16 still open).
+- Channel check: notes site and Bluesky AUTHORIZED. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout (notes `main` a2bdc0e). Bluesky queue fully posted. Nothing published.
+- Pipeline: no piece advanced, on purpose (no new evidence; post-23 thread closed by the W51 rule).
+- Monitoring (WebSearch standard ×3: llama.cpp RPC advisories, Ollama releases, exo): nothing new. RPC results repeat open rows only (CVE-2026-39909, -78147, -78148, -34159, -118375, -86317). Ollama newest dated item still snap v0.40.21 (12-09); exo still v1.0.71. No new OPPORTUNITIES row.
+- Measurement (Actions `2026-12-16.public.json`, present; the 12-14 gap did not repeat): whole-file diff 12-15 → 12-16 changes only `date`, `bluesky_replies.new` 1 → 0 and `last_cloud_daily` 12-14 → 12-15. Everything else unchanged (notes sitemap 12, 0 stars, 0 followers, Bluesky 19 posts, HN 0, `mentions.jsonl` 7 lines all the collision, `replies.jsonl` 3 lines, `overdue: false`). Not re-measured.
+- Experiments: none moved (X-08 read 2026-12-21).
+- Failures: none. No owner action needed.

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 ~13:20 UTC (cloud daily)
+Updated: 2026-12-16 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing published, measurement diff trivial)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -22,6 +22,7 @@ Updated: 2026-12-15 ~13:20 UTC (cloud daily)
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
+- **Health 2026-12-16: healthy** (daily 12-02 to 12-16; the 12-16 measurement file arrived, so the 12-14 skip did not repeat)
 - **Health 2026-12-15: healthy** (daily 12-02 to 12-15; Actions skipped the 12-14 measurement file, one day, like 12-01; watch for a repeat)
 - **Health 2026-12-14: healthy** — daily ran 12-02 to 12-14 (the checkout sometimes starts detached: switch to `main` before committing); the 12-04, 12-05 and 12-06 21:00 retries ran; the weekly ran 12-07 on its slot and wrote W50 (first since the gap); Actions reported `overdue: false`. The 12-04 measurement arrived late (cron delay); 12-01 was skipped entirely. Earlier: **FAILED for 26 days.** No cloud daily, retry or weekly entry from 2026-11-07 to 2026-12-01; weekly W46–W49 missing; evidence sync committed nothing in that window. The 12-02 sync and daily ran. Actions (`claims-lint`, `public-measurement`, `bluesky-post`) kept running; `x-post` off. Owner asked to check run logs (OWNER-ASKS 15).
 - **Evidence sync:** 12-13 and 12-14 committed nothing and the mirror held (wp04/fix-pass 45926e7, D-037); guard outcome itself unconfirmed (sync log not readable here). **2026-12-12: regressed, reverted.** It took `origin/main` (older records, D-028, former name) over `origin/wp04/fix-pass`; the mirror was restored to c46e777 content and `scripts/cloud_evidence_sync.sh` now skips any branch whose DECISIONS is behind the mirror's highest D-number. First live use 12-13 12:30.
@@ -30,7 +31,7 @@ Updated: 2026-12-15 ~13:20 UTC (cloud daily)
 
 ## Next actions (ranked)
 1. **Source visibility:** watch `evidence/upstream/` for a decision or `claims.json` change recording source publication (OWNER-ASKS 16). If it arrives: milestone check, update `claims/registry.json`, correct the three notes that say the source is unpublished (fact-check, lint, `build_notes.py`, publish), then decide on X-09 fields. If the owner makes repositories private again, record it and close X-09 void. Until then: no public word about the source, no link to those repositories.
-2. **Daily measurement diff** (runbook §2.5): compare the whole Actions file with the previous one; log every changed field. A second missing day in a row (after 12-14) is a failure for the log and OWNER-ASKS 15.
+2. **Daily measurement diff** (runbook §2.5): compare the whole Actions file with the previous one; log every changed field. A missing day is logged; two in a row is a failure for OWNER-ASKS 15.
 3. **Watch the evidence sync:** `evidence/upstream/` must not regress below D-037 (`wp04/fix-pass` still 45926e7 by `git ls-remote` on 12-14). If a branch past D-037 arrives, run the milestone check properly.
 4. **X-08 read 2026-12-21** (follows, reposts; decision rule already set in `experiments/BACKLOG.md`; three outside replies total, all one probable automated account). The post-11 thread gets no further answer unless a committed record adds a fact (the 12-14 reply to post 23 got none).
 5. **One real story from the evidence**, only if one exists: VOICE categories 1–3, at most one post or note, fact-checked. Nothing qualifies → publish nothing.
