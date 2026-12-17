@@ -442,3 +442,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement: the 2026-12-17 Actions file had not landed at run time (newest `2026-12-16.public.json`). The 12-16 job committed twice: 02:26 UTC (file) and 17:22 UTC (only `last_cloud_daily` 12-15 → 12-16), so the cron runs late; not a skip yet. Whole-file 12-15 → 12-16 diff already logged on 12-16 (only `date`, `bluesky_replies.new` 1 → 0, `last_cloud_daily`). `mentions.jsonl` 7 lines, `replies.jsonl` 3 lines, unchanged. Not re-measured. The retry or tomorrow's run checks for 12-17.
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none. No owner action needed.
+- cloud daily retry: nothing to do
