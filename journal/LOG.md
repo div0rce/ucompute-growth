@@ -430,3 +430,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none. No owner action needed.
 - cloud daily retry: nothing to do (evening retry `trig_01Hr6VmMMhkG7RQZxahnrmRN` fired 21:08 UTC; access check PUSH_OK again).
+
+## 2026-12-17 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 13:08 UTC). Recovered: growth on `main`, up to date at f704af2; no earlier cloud daily entry today. Lint self-test ok; strict lint 15 files (ready+published) and 19 (content), 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: sixteenth consecutive daily (12-02 to 12-17); the 12-16 retry ran.
+- Evidence sync: no evidence commit since 12-12; `SYNC.md` still `origin/wp04/fix-pass` 45926e7, synced 2026-12-02. Mirror held at D-037 (fifth day). Milestone check: no claim change. No record of a source publication (OWNER-ASKS 16 still open).
+- Channel check: notes site and Bluesky AUTHORIZED. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout (notes `main` a2bdc0e). Bluesky queue fully posted. Nothing published.
+- Pipeline: no piece advanced, on purpose (no new evidence).
+- Monitoring (WebSearch standard ×3: llama.cpp RPC advisories, Ollama releases, exo): nothing new. RPC results repeat open rows only (CVE-2026-118375, -34159, -39909, -86317, -78147, -78148). Ollama newest dated item still snap v0.40.21 (12-09); exo still v1.0.71. No new OPPORTUNITIES row.
+- Measurement: the 2026-12-17 Actions file had not landed at run time (newest `2026-12-16.public.json`). The 12-16 job committed twice: 02:26 UTC (file) and 17:22 UTC (only `last_cloud_daily` 12-15 → 12-16), so the cron runs late; not a skip yet. Whole-file 12-15 → 12-16 diff already logged on 12-16 (only `date`, `bluesky_replies.new` 1 → 0, `last_cloud_daily`). `mentions.jsonl` 7 lines, `replies.jsonl` 3 lines, unchanged. Not re-measured. The retry or tomorrow's run checks for 12-17.
+- Experiments: none moved (X-08 read 2026-12-21).
+- Failures: none. No owner action needed.
