@@ -443,3 +443,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none. No owner action needed.
 - cloud daily retry: nothing to do
+
+## 2026-12-18 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 13:08 UTC). Recovered: the growth checkout started detached again; switched to `main`, up to date at b22165e (Actions measurement). No earlier cloud daily entry today. Lint self-test ok; strict lint 15 files (ready+published) and 19 (content), 0 findings; voice lint 8 unpublished posts, 0 findings.
+- **Access check: PUSH_OK.** `git -C /home/user/notes push --dry-run origin HEAD:refs/heads/access-test` → "To https://github.com/ucompute/notes / * [new branch] HEAD -> access-test".
+- Routine health: seventeenth consecutive daily (12-02 to 12-18); the 12-17 retry ran.
+- Evidence sync: no evidence commit since 12-12; `SYNC.md` still `origin/wp04/fix-pass` 45926e7, synced 2026-12-02. Mirror held at D-037 (sixth day). Milestone check: no claim change. No record of a source publication (OWNER-ASKS 16 still open).
+- Channel check: notes site and Bluesky AUTHORIZED. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout (notes `main` a2bdc0e). Bluesky queue fully posted. Nothing published.
+- Pipeline: no piece advanced, on purpose (no new evidence).
+- Monitoring (WebSearch standard ×3: llama.cpp RPC advisories, Ollama releases, exo): nothing new. RPC results repeat open rows only (CVE-2026-118375, -34159, -39909, -86317, -78147, -78148). Ollama newest dated item still snap v0.40.21 (12-09); exo still v1.0.71 (third-party listing only). No new OPPORTUNITIES row.
+- Measurement: the 12-17 file landed at 13:21 UTC on 12-17 (after that run), the 12-18 file at 12:56 UTC. No day missed. Whole-file diffs 12-16 → 12-17 (only `date`, `last_cloud_daily` 12-16 → 12-17) and 12-17 → 12-18 (only `date`). Notes sitemap 12, 0 stars, 0 followers, Bluesky 19 posts, HN 0; `mentions.jsonl` 7 lines (all the collision), `replies.jsonl` 3 lines, unchanged. Not re-measured. The Actions cron runs late in the day (02:26 → 13:21 → 12:56 UTC); not a skip.
+- Experiments: none moved (X-08 read 2026-12-21).
+- Failures: none. No owner action needed.

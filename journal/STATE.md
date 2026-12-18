@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-17 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing published, 12-17 measurement file not yet landed)
+Updated: 2026-12-18 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing published; 12-17 and 12-18 measurement files both present, unchanged)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -22,6 +22,7 @@ Updated: 2026-12-17 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing pub
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
+- **Health 2026-12-18: healthy** (daily 12-02 to 12-18; 12-17 Actions file landed 13:21 UTC on 12-17, 12-18 at 12:56 UTC: cron late, no skip)
 - **Health 2026-12-17: healthy** (daily 12-02 to 12-17; the 12-17 Actions file had not landed by 13:08 UTC, the 12-16 job also committed late at 17:22; check for it next run)
 - **Health 2026-12-16: healthy** (daily 12-02 to 12-16; the 12-16 measurement file arrived, so the 12-14 skip did not repeat)
 - **Health 2026-12-15: healthy** (daily 12-02 to 12-15; Actions skipped the 12-14 measurement file, one day, like 12-01; watch for a repeat)
@@ -32,7 +33,7 @@ Updated: 2026-12-17 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing pub
 
 ## Next actions (ranked)
 1. **Source visibility:** watch `evidence/upstream/` for a decision or `claims.json` change recording source publication (OWNER-ASKS 16). If it arrives: milestone check, update `claims/registry.json`, correct the three notes that say the source is unpublished (fact-check, lint, `build_notes.py`, publish), then decide on X-09 fields. If the owner makes repositories private again, record it and close X-09 void. Until then: no public word about the source, no link to those repositories.
-2. **Daily measurement diff** (runbook §2.5): first confirm `2026-12-17.public.json` arrived (it had not at the 12-17 daily); compare the whole Actions file with the previous one; log every changed field. A missing day is logged; two in a row is a failure for OWNER-ASKS 15.
+2. **Daily measurement diff** (runbook §2.5): the Actions file now lands around 13:00 UTC, so it may arrive just after the daily; compare the whole Actions file with the previous one; log every changed field. A missing day is logged; two in a row is a failure for OWNER-ASKS 15.
 3. **Watch the evidence sync:** `evidence/upstream/` must not regress below D-037 (`wp04/fix-pass` still 45926e7 by `git ls-remote` on 12-14). If a branch past D-037 arrives, run the milestone check properly.
 4. **X-08 read 2026-12-21** (follows, reposts; decision rule already set in `experiments/BACKLOG.md`; three outside replies total, all one probable automated account). The post-11 thread gets no further answer unless a committed record adds a fact (the 12-14 reply to post 23 got none).
 5. **One real story from the evidence**, only if one exists: VOICE categories 1–3, at most one post or note, fact-checked. Nothing qualifies → publish nothing.
