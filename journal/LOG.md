@@ -455,3 +455,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement: the 12-17 file landed at 13:21 UTC on 12-17 (after that run), the 12-18 file at 12:56 UTC. No day missed. Whole-file diffs 12-16 → 12-17 (only `date`, `last_cloud_daily` 12-16 → 12-17) and 12-17 → 12-18 (only `date`). Notes sitemap 12, 0 stars, 0 followers, Bluesky 19 posts, HN 0; `mentions.jsonl` 7 lines (all the collision), `replies.jsonl` 3 lines, unchanged. Not re-measured. The Actions cron runs late in the day (02:26 → 13:21 → 12:56 UTC); not a skip.
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none. No owner action needed.
+- cloud daily retry: nothing to do (retry fired 21:08 UTC; access check PUSH_OK)
