@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-18 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing published; 12-17 and 12-18 measurement files both present, unchanged)
+Updated: 2026-12-19 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing published; 12-19 measurement file present, unchanged)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -22,6 +22,7 @@ Updated: 2026-12-18 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing pub
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
+- **Health 2026-12-19: healthy** (daily 12-02 to 12-19; 12-19 Actions file landed 12:26 UTC, before the daily)
 - **Health 2026-12-18: healthy** (daily 12-02 to 12-18; 12-17 Actions file landed 13:21 UTC on 12-17, 12-18 at 12:56 UTC: cron late, no skip)
 - **Health 2026-12-17: healthy** (daily 12-02 to 12-17; the 12-17 Actions file had not landed by 13:08 UTC, the 12-16 job also committed late at 17:22; check for it next run)
 - **Health 2026-12-16: healthy** (daily 12-02 to 12-16; the 12-16 measurement file arrived, so the 12-14 skip did not repeat)
