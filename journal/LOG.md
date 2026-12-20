@@ -481,3 +481,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement: the 12-20 Actions file landed at 12:32 UTC. Whole-file diff 12-19 → 12-20: only `date` and `last_cloud_daily` 12-18 → 12-19. `mentions.jsonl` 7 lines (all the collision), `replies.jsonl` 3 lines, unchanged. Not re-measured.
 - Experiments: none moved (X-08 read 2026-12-21).
 - Failures: none. No owner action needed.
+- cloud daily retry: nothing to do (21:08 UTC; access check PUSH_OK again).
