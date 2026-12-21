@@ -501,3 +501,9 @@ Evidence gathered and what it changed:
 - **Hacker News (§1), Reddit (§2):** the "something to try" condition may change with source visibility. Both stay human-only and gated until the records confirm it.
 - **Fosstodon (§4.1), dev.to (§6.1), Lemmy, Discord, newsletters:** no new evidence this week; unchanged.
 - **Name collision:** unchanged (5 labelled lines, no new ones).
+
+## 17. Weekly review 2026-W52 (2026-12-21, cloud weekly)
+- **Bluesky (§5):** guidelines unchanged (re-read today). No post; one bot reply, unanswered by rule. Fit unchanged.
+- **GitHub surfaces (§9):** no change; contributor surfaces still wait on OWNER-ASKS 16.
+- **Competitor communities:** LocalAI (v5.3.0) and PAIR (v1.2.0) both shipped closed-by-default exposure changes this week. Useful context if a human ever answers in r/LocalLLaMA or llama.cpp Discussions; nothing for Growth to post.
+- **Everything else:** no new evidence; holiday week; unchanged.

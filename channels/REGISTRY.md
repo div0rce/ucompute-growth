@@ -78,3 +78,10 @@ Success here is developers who read, reply, follow, contribute or try the produc
 - **Mastodon (Fosstodon), dev.to:** not re-read this week (blocked from the cloud last week; no new reason to retry). PREREQUISITE unchanged.
 - **X:** built and off (OWNER-ASKS 14). Unchanged.
 - **Hacker News, Reddit and other release-gated rows:** unchanged. If the source is confirmed public, Show HN's "something to try" condition may be met by building from source; that is a human submission and the owner's call, and nothing changes here until the records confirm it.
+
+## Weekly review 2026-W52 (2026-12-21, cloud weekly)
+- **AUTHORIZED rows checked:** GitHub organization `ucompute` (grant basis quoted in its row) and Bluesky `@ucompute.org` (owner's grant of 2026-11-01 quoted verbatim). Both stay AUTHORIZED; no other row has an owner grant.
+- **Bluesky:** guidelines re-read 2026-12-21 (https://bsky.social/about/support/community-guidelines): still "Last Updated: September 19, 2025"; no standalone bot rule; spam and commercial-disclosure rules (3.1) unchanged. Activity: no post this week; one outside reply (same probable automated account), not answered by rule. 19 posts, 0 followers, 0 follows. Keep, low volume, evidence-only.
+- **GitHub organization / notes site:** no publication; 0 stars, watchers, forks, followers; absent from search at T+45 (control passing). Keep.
+- **GitHub public repository (HANDOFF):** no change since 12-12 (`pushed_at` unchanged). OWNER-ASKS 16 unanswered; status and the no-link rule stand.
+- **Every other row:** no new evidence (Fosstodon and dev.to not retried; blocked from the cloud before). Unchanged.

@@ -113,3 +113,26 @@ Fresh subagent, primary sources only (`git ls-remote --tags`, blobless clones wi
 Candidate primary for the advisory task: llama.cpp b03a763 (12-10), a server crash on a read at a client-supplied address via custom ops, not linked to any CVE here. Pin b11609 predates it by number.
 
 - 2026-12-14 (cloud weekly W51): section above added; audit-log verdict weakened and the 12-07 miss recorded; default-deny verdict unchanged.
+
+## Re-check 2026-12-21 (cloud weekly W52)
+Primary sources only, read by the weekly itself: `git ls-remote --tags`, blobless clones (`git log`, `git show` of release-note and doc files at the tag or `origin/HEAD`); no code run. Dates are commit dates.
+
+| Project | Latest release | Change since 2026-12-14 (their words where quoted) |
+|---|---|---|
+| NVIDIA PAIR | **v1.2.0** (release-notes commit 9f71dbd, 2026-12-17) | `docs/release-notes.mdx` 1.2.0: in-app engine updates; "Pairing invitations close after three incorrect PIN attempts"; "Local engine starts reject non-loopback `bind` overrides. Operators who need one can set the `engine_allow_lan_bind` node setting, which defaults to false"; peer identifiers must be canonical UUIDs (#260); no longer advertises the hostname on mDNS. Nothing on refusing a paired peer's requests by default, and nothing on a request audit log |
+| Mesh LLM | v0.81.0 (unchanged) | 53 commits on main since 12-14 (plugins, receipt-audit evidence for plugins, CLI defaults). `private-meshes.mdx` on main: "The default trust policy is `off`" |
+| exo | v1.0.71 (unchanged) | — |
+| Ollama | **v0.40.25** (2026-12-18; v0.40.23 12-16, v0.40.24 12-17 with llama.cpp b13448) | 69 commits since v0.40.22; none on auth, bind, origin or security by subject |
+| llama.cpp | **b13574** (2026-12-21) | RPC README warning unchanged ("fragile and insecure… Never run the RPC server on an open network"). RPC commits: 9a576d6 (12-15) "add a single-op SUPPORTS_OP command"; 557d166 (12-15) "erase the cached graphs on the server when a buffer is freed". No commit names a CVE or advisory on our list |
+| LocalAI | **v5.3.0** (2026-12-18) | 3b53d7c "make LAN pairing opt-in" (body: "LAN pairing advertised the instance name and version and accepted unpaired LAN connections on every share-mode server with mDNS on. Start it only with --p2p-lan-pairing"); c951c93 "bound unpaired inbound connections from LAN adverts" (an unauthenticated mDNS advert could get a libp2p connection); 3cdf9ed "named sharing groups for paired instances" |
+| Jan | v0.8.8 (unchanged) | No release; advisories' patched release still not seen (not re-read at the advisory pages this week) |
+| LM Studio LM Link | **unverified** | not retried (blocked from the cloud for three weeks) |
+
+**Verdicts as of 2026-12-21:**
+| Property | Verdict | Change |
+|---|---|---|
+| Default local-only policy for paired devices (each device's requests refused until allowed) | Still undocumented elsewhere **as a default**. PAIR and LocalAI now close *exposure* by default (LAN bind, LAN pairing discovery); that is not the same property | Unchanged, narrowing |
+| Audit log of off-device requests without prompt text | Not differentiated (Mesh LLM, W51) | Unchanged |
+| Per-device revoke; authenticated pairing; PIN attempt limit | Parity | Unchanged |
+
+- 2026-12-21 (cloud weekly W52): section above added; no verdict reversed. LocalAI and PAIR moved toward closed-by-default exposure.

@@ -89,3 +89,9 @@ The daily and weekly routines logged nothing from 2026-11-07 to 2026-12-01, so t
 - 2026-12-15 (cloud daily): X-08 data point: the same account answered post 23 on 2026-12-14 07:28 UTC (`analytics/replies.jsonl` line 3; Actions `2026-12-15.public.json` external replies 2 → 3). Same caveat (one probable automated account). Per the W51 rule we do not answer: it suggests a measurement our records don't hold. Follows and reposts still read 2026-12-21.
 
 - 2026-12-21 (cloud daily): **X-08 read and closed.** Actions file 2026-12-20 (the 12-21 file had not landed at 14:10 UTC): Bluesky followers 0, follows 0, posts 19; reposts 0 and quotes 0 on every post, including posts 11, 22 and 23; replyCount 1 on four posts of that thread; the 3 outside replies are all from the same probable automated account (`replies.jsonl`, 3 lines). Result: a specific answer kept one account replying; it produced no follow, repost or second participant. Decision (rule set W51): keep answering genuine outside replies when a committed record can answer them; the post-11 thread stays closed; no conversation-based discovery claim. Recheck repost/follow fields in the 12-21 file next run; a late change is logged, not a reopening.
+
+## Decisions 2026-W52 (2026-12-21, cloud weekly)
+- **X-08 closed** (daily, 12-21): met on replies only; one probable automated account; 0 follows, 0 reposts. Rule kept: answer genuine outside replies only when a committed record answers them.
+- **X-09 retained, not started:** OWNER-ASKS 16 unanswered. Read 2026-12-28; if 16 is still open then, record "not started" and park it.
+- **X-07** (closed) reading repeated: WebSearch `UCompute engineering notes` on `ucompute.github.io` → no results; control on `ollama.readthedocs.io` → 10. Negative at T+45.
+- X-01, X-05 retained (blocked / local); X-02, X-04 stay abandoned on Bluesky. No new experiment registered: every candidate waits on an owner answer (12, 13, 14, 16).

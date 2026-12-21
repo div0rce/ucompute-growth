@@ -68,3 +68,12 @@ W50 result: two fact-checked replies (posts 22, 23), no new note, nothing else, 
 | Tue 12-15 – Sun 12-20 | none, unless the records confirm source publication: then the same-day correction of the three notes that say the source is unpublished (claims path, fact-check), before anything new | no further reply in the post-11 thread unless a record adds a fact; at most one evidence-led post (VOICE categories 1–3); nothing about the source until the records change | daily: whole-file diff of the Actions measurement; evidence-sync guard (mirror at D-037) |
 | Mon 12-21 | — | — | **X-08 read**; W52 weekly |
 | Mon 12-28 | — | — | **X-09 read** (void if OWNER-ASKS 16 says not deliberate) |
+
+## Week 2026-W52 plan (2026-12-21 to 2026-12-27), set by the W52 weekly review
+W51 result: nothing published, correctly (no new evidence; the one outside reply was unanswerable from our records). Holiday week. Nothing below is a quota.
+
+| Date (UTC) | Notes site | Bluesky | Experiments and checks |
+|---|---|---|---|
+| Mon 12-21 | none | none | W52 weekly; X-08 closed (daily) |
+| Tue 12-22 – Sun 12-27 | none, unless the records confirm source publication: then the same-day correction of the three notes first | none unless a committed record gives a failure, unknown or number worth saying; post-11 thread stays closed | daily: whole-file measurement diff (12-21 file pending); evidence-sync guard (D-037) |
+| Mon 12-28 | — | — | **X-09 read** ("not started" if OWNER-ASKS 16 is still open); W53 weekly |
