@@ -494,6 +494,7 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Measurement: the 12-21 Actions file had not landed by 14:10 UTC (latest is 12-20, already diffed yesterday). `mentions.jsonl` 7 lines (all the collision), `replies.jsonl` 3 lines, unchanged. Not re-measured. Next run diffs 12-20 → 12-21.
 - **Experiments: X-08 read and closed** (`experiments/BACKLOG.md`): followers 0, reposts 0 and quotes 0 on every post including 11, 22, 23; the 3 outside replies all come from one probable automated account. Met on replies only, no discovery. Decision per the W51 rule: answer genuine outside replies only when a committed record answers them; post-11 thread stays closed.
 - Failures: none. No owner action needed.
+- cloud daily retry: nothing to do (22:05 UTC; access check PUSH_OK again).
 
 ## 2026-12-21 — cloud weekly (2026-W52)
 - Who: weekly routine `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (fired 15:00 UTC, an hour after its usual slot). Recovered: main up to date at b0cce82; the 12-21 cloud daily had already run.
