@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-20 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing published; 12-20 measurement file present, unchanged)
+Updated: 2026-12-21 ~14:15 UTC (cloud daily; quiet day: no evidence, nothing published; X-08 closed; 12-21 measurement file not yet landed)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -9,7 +9,7 @@ Updated: 2026-12-20 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing pub
 - **Public:** 11 notes at https://ucompute.github.io/notes/ (no change since 11-06). Bluesky: 18 posts; post 22 (2026-12-09) https://bsky.app/profile/ucompute.org/post/3n477gel4xr2i drew a second outside reply on 2026-12-10 (same account; per-connection request cap hypothesis). **Post 23 posted** 2026-12-12 07:49 UTC https://bsky.app/profile/ucompute.org/post/3n4hg7x3pdu2p (reply in that thread; 19 posts). **The same account answered post 23** on 2026-12-14 07:28 UTC (`replies.jsonl` line 3: log requests per connection to tell cap from idle timeout). Not answered, by the W51 rule; the thread is closed unless a committed record adds that measurement.
 - **Funnel:** Discovery: one probable external reply (post 11, since 11-13, unread: bsky hosts blocked from the cloud sandbox). Followers 0, stars 0, HN 0. Exact-match "uCompute" mentions now polluted by an unrelated "uCompute Junior" board (Hackaday, 27 Nov); 7 lines in `mentions.jsonl`, all the collision.
 - **Held:** `content/drafts/split-run-held.md`. Only the owner releases these.
-- **Experiments (W50):** X-03 closed null; X-06 closed near-null; **X-07 closed negative** (T+31, control passes; no more metadata work); **X-02/X-04 abandoned on Bluesky** (0 followers); X-01 blocked (OWNER-ASKS 12); X-05 local only. **X-08 running, criterion met 12-10** (further reply to our answer; same probable automated account, sample of one); post 23 answers it; follows/reposts read 2026-12-21.
+- **Experiments (W50):** X-03 closed null; X-06 closed near-null; **X-07 closed negative** (T+31, control passes; no more metadata work); **X-02/X-04 abandoned on Bluesky** (0 followers); X-01 blocked (OWNER-ASKS 12); X-05 local only. **X-08 closed 12-21**: met on replies only (one probable automated account), 0 follows, 0 reposts; no discovery.
 - **Weekly W50:** `analytics/weekly/2026-W50.md` (covers W46–W50). Strategy: Bluesky conversation-first and evidence-only (no link-summary posts; post 14 judged bad, 12 and 17 weak); no search-metadata work until OWNER-ASKS 12/13; notes only from new evidence.
 - **Measurement change (W50):** `scripts/measure_public.py` now reads replies to our Bluesky posts into `analytics/replies.jsonl` (first run 2026-12-08 06:17 UTC) and labels the "uCompute Junior" collision (`collision: true`, `new_mentions_not_collision`). 5 historical mention lines labelled.
 - **Source visibility (new, W51, OWNER-ASKS 16):** the owner's public repository README was rewritten 2026-12-12 (commit 7a0e1de) and points readers at the development repository to build and try; that repository, the website repository and this one load for an unauthenticated reader (WebFetch); the Actions repository search has listed them since 2026-11-09. No decision or `claims.json` change records a source publication, so the registry and three published notes (`2026-10-31-loopback-rpc-vs-authenticated-transport`, `2026-10-31-verify-a-gguf-download`, `2026-11-05-ucompute-and-nvidia-pair`) still say "The source has not been published yet." Growth changes nothing public about the source and never links those repositories until the records change.
@@ -22,6 +22,7 @@ Updated: 2026-12-20 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing pub
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
+- **Health 2026-12-21: healthy** (daily 12-02 to 12-21; this run fired 14:05 UTC, an hour late; the 12-21 Actions file had not landed by 14:10)
 - **Health 2026-12-20: healthy** (daily 12-02 to 12-20; 12-20 Actions file landed 12:32 UTC, before the daily)
 - **Health 2026-12-19: healthy** (daily 12-02 to 12-19; 12-19 Actions file landed 12:26 UTC, before the daily)
 - **Health 2026-12-18: healthy** (daily 12-02 to 12-18; 12-17 Actions file landed 13:21 UTC on 12-17, 12-18 at 12:56 UTC: cron late, no skip)
@@ -35,12 +36,12 @@ Updated: 2026-12-20 ~13:15 UTC (cloud daily; quiet day: no evidence, nothing pub
 
 ## Next actions (ranked)
 1. **Source visibility:** watch `evidence/upstream/` for a decision or `claims.json` change recording source publication (OWNER-ASKS 16). If it arrives: milestone check, update `claims/registry.json`, correct the three notes that say the source is unpublished (fact-check, lint, `build_notes.py`, publish), then decide on X-09 fields. If the owner makes repositories private again, record it and close X-09 void. Until then: no public word about the source, no link to those repositories.
-2. **Daily measurement diff** (runbook §2.5): the Actions file now lands around 13:00 UTC, so it may arrive just after the daily; compare the whole Actions file with the previous one; log every changed field. A missing day is logged; two in a row is a failure for OWNER-ASKS 15.
+2. **Daily measurement diff** (runbook §2.5): the 12-21 file was missing at 14:10 UTC; next run diffs 12-20 → 12-21 (and 12-22 if present); compare the whole Actions file with the previous one; log every changed field. A missing day is logged; two in a row is a failure for OWNER-ASKS 15.
 3. **Watch the evidence sync:** `evidence/upstream/` must not regress below D-037 (`wp04/fix-pass` still 45926e7 by `git ls-remote` on 12-14). If a branch past D-037 arrives, run the milestone check properly.
-4. **X-08 read 2026-12-21 (tomorrow)** (follows, reposts; decision rule already set in `experiments/BACKLOG.md`; three outside replies total, all one probable automated account). The post-11 thread gets no further answer unless a committed record adds a fact (the 12-14 reply to post 23 got none).
+4. **X-08 closed 12-21** (no follows, no reposts). Next run: check the 12-21 Actions file's repost/follow fields; a late change is logged, not a reopening. The post-11 thread gets no further answer unless a committed record adds a fact.
 5. **One real story from the evidence**, only if one exists: VOICE categories 1–3, at most one post or note, fact-checked. Nothing qualifies → publish nothing.
 6. **Routine health:** one "cloud daily" entry every UTC day; two days without one is a failure for the log and OWNER-ASKS.
 7. **Advisory check (local/Program Control):** CVE-2026-86317, VulnCheck "RPC copy tensor" OOB write (b11450–b12658), VulnCheck RPC oversized-recv DoS (b2877–b11935), CVE-2026-34159 (fixed b8492), CVE-2026-118375 (RDMA), unverified CVE-2026-107183, against pin b11609 at a primary source; nothing public until verified.
 8. **Local session:** Rapid7 primary for the 0.0.0.0 note's dated update; selfh.st 2026 survey primary; Fosstodon rules; repository traffic (X-05); LM Studio 0.4.30 changelog.
 9. **Owner decisions pending:** OWNER-ASKS 16 (new), then 12, 13, 14, 3, 5, 9, 15. Don't re-ask.
-10. Weekly W52: Monday 2026-12-21 14:00 UTC; if `analytics/weekly/2026-W52.md` is missing on 12-22, record the failure.
+10. Weekly W52: fired Monday 2026-12-21 14:00 UTC (same hour as this daily); if `analytics/weekly/2026-W52.md` is missing on 12-22, record the failure. X-09 read 2026-12-28.
