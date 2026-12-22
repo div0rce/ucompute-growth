@@ -506,3 +506,14 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - **Pruned** `pipeline/OPPORTUNITIES.md` (1 row archived, 1 added: PAIR/LocalAI exposure defaults). Calendar W52 plan written. STATE rewritten.
 - **Routine health:** cloud daily entries every day 12-14 to 12-21; no failure. Measurement: 12-14 skipped (logged 12-15), 12-21 file not landed by 15:20 UTC.
 - **Failures:** `git ls-remote --tags` for NVIDIA PAIR using the short name returned nothing usable (wrong repository name on my part; `NVIDIA/Personal-AI-Router` worked). No tool or permission failure. No owner action beyond the open asks.
+
+## 2026-12-22 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 14:08 UTC, an hour late again). Recovered: main fast-forwarded to 333fa79; notes up to date. No earlier entry today.
+- Access check: PUSH_OK (`* [new branch] HEAD -> access-test`, dry run).
+- Milestone check: `evidence/upstream/` unchanged since 2026-12-12 (SYNC.md wp04/fix-pass 45926e7, D-037). No claims work. OWNER-ASKS 16 still unanswered.
+- Channel check: no new grant. Nothing in `content/ready/` is due, and VOICE says nothing is; nothing published.
+- Pipeline: no new evidence, so no new piece. `claims_lint content --strict` 19 files, 0 findings; `test_claims_lint` ok; `voice_lint` 8 unpublished posts, 0 findings.
+- Measurement: 12-20 → 12-21 diff changes only `date` and `last_cloud_daily` (12-19 → 12-21). The 12-22 file had not landed by 14:15 UTC (Actions cron runs late; check next run). `mentions.jsonl` 7 lines and `replies.jsonl` 3 lines, unchanged.
+- Monitoring (primary, git): llama.cpp 52 commits since 12-21 12:00 UTC, none naming RPC; semver tag v1.2.0 ("bump version to 1.2.0", 2026-12-16) was not in the W52 row (recorded here, no meaning for us). Ollama v0.40.25, LocalAI v5.3.0, exo v1.0.71 unchanged. Nothing for OPPORTUNITIES.
+- Experiments: none moved (X-09 reads 12-28).
+- Decisions: none. Failures: none.

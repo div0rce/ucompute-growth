@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-21 ~15:30 UTC (cloud weekly W52; quiet week: no evidence, nothing published; competitor re-check; 12-21 measurement file not yet landed)
+Updated: 2026-12-22 ~14:20 UTC (cloud daily; quiet: no evidence, nothing published; 12-21 measurement unchanged; 12-22 file not yet landed)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -24,6 +24,7 @@ Updated: 2026-12-21 ~15:30 UTC (cloud weekly W52; quiet week: no evidence, nothi
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
+- **Health 2026-12-22: healthy** (daily 12-02 to 12-22; fired 14:08 UTC, an hour late for the second day; the 12-21 Actions file landed, 12-22 not by 14:15)
 - **Health 2026-12-21: healthy** (daily 12-02 to 12-21; the daily fired 14:05 UTC and the weekly 15:00 UTC, both an hour late; W52 written; the 12-21 Actions file had not landed by 15:20)
 - **Health 2026-12-20: healthy** (daily 12-02 to 12-20; 12-20 Actions file landed 12:32 UTC, before the daily)
 - **Health 2026-12-19: healthy** (daily 12-02 to 12-19; 12-19 Actions file landed 12:26 UTC, before the daily)
@@ -38,7 +39,7 @@ Updated: 2026-12-21 ~15:30 UTC (cloud weekly W52; quiet week: no evidence, nothi
 
 ## Next actions (ranked)
 1. **Source visibility:** watch `evidence/upstream/` for a decision or `claims.json` change recording source publication (OWNER-ASKS 16, open since 12-14). If it arrives: milestone check, update `claims/registry.json`, correct the three notes that say the source is unpublished (fact-check, lint, `build_notes.py`, publish), then start X-09. If the owner makes repositories private again, record it and close X-09 void. Until then: no public word about the source, no link to those repositories.
-2. **Daily measurement diff** (runbook §2.5): diff 12-20 → 12-21 when the 12-21 file lands (and 12-22); log every changed field; late repost/follow changes on X-08 posts are logged, not a reopening. A missing day is logged; two in a row is a failure for OWNER-ASKS 15.
+2. **Daily measurement diff** (runbook §2.5): 12-20 → 12-21 done (no change); diff 12-21 → 12-22 when it lands, then 12-23; log every changed field; late repost/follow changes on X-08 posts are logged, not a reopening. A missing day is logged; two in a row is a failure for OWNER-ASKS 15.
 3. **Evidence-sync guard:** the mirror must not regress below D-037 (`SYNC.md` wp04/fix-pass 45926e7). A branch past D-037 → milestone check.
 4. **X-09 read 2026-12-28:** if OWNER-ASKS 16 is still open, record "not started" and park it. W53 weekly the same day.
 5. **One real story from the evidence**, only if one exists (VOICE categories 1–3, fact-checked). Holiday week; expect nothing. Post-11 thread stays closed.
