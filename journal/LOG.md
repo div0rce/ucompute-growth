@@ -517,3 +517,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Monitoring (primary, git): llama.cpp 52 commits since 12-21 12:00 UTC, none naming RPC; semver tag v1.2.0 ("bump version to 1.2.0", 2026-12-16) was not in the W52 row (recorded here, no meaning for us). Ollama v0.40.25, LocalAI v5.3.0, exo v1.0.71 unchanged. Nothing for OPPORTUNITIES.
 - Experiments: none moved (X-09 reads 12-28).
 - Decisions: none. Failures: none.
+- cloud daily retry: nothing to do (retry `trig_01Hr6VmMMhkG7RQZxahnrmRN`, 22:08 UTC; access check PUSH_OK).
