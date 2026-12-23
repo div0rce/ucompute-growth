@@ -529,3 +529,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Monitoring (primary, git): llama.cpp b13660, 46 commits since 12-22 12:00 UTC, none naming RPC; Ollama v0.40.25, LocalAI v5.3.0, exo v1.0.71, PAIR v1.2.0, Jan v0.8.8, all unchanged. Nothing for OPPORTUNITIES.
 - Experiments: none moved (X-09 reads 12-28).
 - Decisions: none. Failures: none.
+- cloud daily retry: nothing to do (retry `trig_01Hr6VmMMhkG7RQZxahnrmRN`, 22:08 UTC; access check PUSH_OK).
