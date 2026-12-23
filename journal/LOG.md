@@ -518,3 +518,14 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (X-09 reads 12-28).
 - Decisions: none. Failures: none.
 - cloud daily retry: nothing to do (retry `trig_01Hr6VmMMhkG7RQZxahnrmRN`, 22:08 UTC; access check PUSH_OK).
+
+## 2026-12-23 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 14:08 UTC, an hour late for the third day). Recovered: the growth checkout started detached; switched to `main` and fast-forwarded to 5161431 (Actions measurement). Notes up to date at a2bdc0e. No earlier entry today.
+- Access check: PUSH_OK (`* [new branch] HEAD -> access-test`, dry run).
+- Milestone check: `evidence/upstream/` unchanged since 2026-12-12 (SYNC.md wp04/fix-pass 45926e7, D-037; eleventh day). No claims work. OWNER-ASKS 16 still unanswered.
+- Channel check: no new grant. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout. Bluesky queue fully posted. Nothing published.
+- Pipeline: no new evidence, so no new piece. `test_claims_lint` ok; `claims_lint content --strict` 19 files, 0 findings; `voice_lint` 8 unpublished posts, 0 findings.
+- Measurement: the 12-22 file landed 14:17 UTC on 12-22, the 12-23 file at 13:58 UTC today. Diff 12-21 → 12-22: only `date` and `last_cloud_daily` (12-21 → 12-22). Diff 12-22 → 12-23: only `date`. `mentions.jsonl` 7 lines and `replies.jsonl` 3 lines, unchanged. Not re-measured.
+- Monitoring (primary, git): llama.cpp b13660, 46 commits since 12-22 12:00 UTC, none naming RPC; Ollama v0.40.25, LocalAI v5.3.0, exo v1.0.71, PAIR v1.2.0, Jan v0.8.8, all unchanged. Nothing for OPPORTUNITIES.
+- Experiments: none moved (X-09 reads 12-28).
+- Decisions: none. Failures: none.
