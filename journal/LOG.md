@@ -530,3 +530,14 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (X-09 reads 12-28).
 - Decisions: none. Failures: none.
 - cloud daily retry: nothing to do (retry `trig_01Hr6VmMMhkG7RQZxahnrmRN`, 22:08 UTC; access check PUSH_OK).
+
+## 2026-12-24 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 14:08 UTC, an hour late for the fourth day). Recovered: main up to date (includes the 12-24 Actions measurement); notes up to date at a2bdc0e. No earlier entry today.
+- Access check: PUSH_OK (`* [new branch] HEAD -> access-test`, dry run).
+- Milestone check: `evidence/upstream/` unchanged since 2026-12-12 (SYNC.md wp04/fix-pass 45926e7, D-037; twelfth day). No claims work. OWNER-ASKS 16 still unanswered.
+- Channel check: no new grant. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout. Bluesky queue fully posted. Nothing published.
+- Pipeline: no new evidence, so no new piece. `test_claims_lint` ok; `claims_lint content --strict` 19 files, 0 findings; `voice_lint` 8 unpublished posts, 0 findings.
+- Measurement: the 12-24 file landed 14:01 UTC. Diff 12-23 → 12-24: only `date` and `last_cloud_daily` (12-22 → 12-23). `mentions.jsonl` 7 lines and `replies.jsonl` 3 lines, unchanged. Not re-measured.
+- Monitoring (primary, git): llama.cpp b13689, 34 commits since 12-23 12:00 UTC, none naming RPC. Ollama v0.40.26-rc1 (12-23; adds a native agent runtime, #20443, and bumps llama.cpp to b13665; nothing on auth or bind). LocalAI v5.3.1 (12-23; bug-fix release, incl. "fix(auth): authorize the model that is served" and router allowlist/quota fixes; no change to LAN pairing). PAIR v1.2.0, exo, Jan v0.8.8 unchanged. Nothing for OPPORTUNITIES (no story for us in either release).
+- Experiments: none moved (X-09 reads 12-28).
+- Decisions: none. Failures: none.
