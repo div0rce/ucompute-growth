@@ -541,3 +541,17 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Monitoring (primary, git): llama.cpp b13689, 34 commits since 12-23 12:00 UTC, none naming RPC. Ollama v0.40.26-rc1 (12-23; adds a native agent runtime, #20443, and bumps llama.cpp to b13665; nothing on auth or bind). LocalAI v5.3.1 (12-23; bug-fix release, incl. "fix(auth): authorize the model that is served" and router allowlist/quota fixes; no change to LAN pairing). PAIR v1.2.0, exo, Jan v0.8.8 unchanged. Nothing for OPPORTUNITIES (no story for us in either release).
 - Experiments: none moved (X-09 reads 12-28).
 - Decisions: none. Failures: none.
+
+## 2026-12-30 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 14:07 UTC). Recovered: the checkout started detached; switched to `main` and fast-forwarded to 502fff6. Notes up to date at a2bdc0e. No earlier entry today.
+- **Routine failure: five days with no cloud daily (2026-12-25 to 2026-12-29), no 21:00 retry entries, and no weekly on 12-28.** The last entry before today is 12-24. Actions committed a measurement every day (12-25 to 12-29) and reported `overdue: true` from 12-26. The cause is not visible from the cloud. OWNER-ASKS 15 updated; owner notified by push.
+- Access check: PUSH_OK (`* [new branch] HEAD -> access-test`, dry run).
+- Milestone check: `evidence/upstream/` unchanged since 2026-12-12 (SYNC.md wp04/fix-pass 45926e7, synced 12-02; highest D-037). No claims work. OWNER-ASKS 16 still unanswered.
+- Channel check: no new grant. Nothing in `content/ready/` is due. Nothing published.
+- Pipeline: no new evidence, so no piece advanced. `test_claims_lint` ok; `claims_lint content --strict` 19 files, 0 findings; `voice_lint` 8 unpublished posts, 0 findings.
+- Measurement: diffs 12-24 → 12-25 → 12-26 → 12-27 → 12-28 → 12-29. Besides `date`, the only changes were `last_cloud_daily` 12-23 → 12-24 (12-25 file) and `overdue` false → true (12-26 file). `mentions.jsonl` 7 lines and `replies.jsonl` 3 lines, unchanged. The 12-30 file had not landed by 14:30 UTC. Not re-measured.
+- Monitoring (primary, git): llama.cpp b13816, 144 commits since 12-24 12:00 UTC. Two touch RPC: #35928 (12-28, rdma_cm no longer chosen on a loopback address without an RDMA device, which fixes a 10 s connect stall; no advisory match) and #36171 (test retry). Ollama v0.41.0-rc0/rc1 (12-29): native desktop windows, the agent asks before touching files outside its working directory, Gemma tool-call grammar; nothing on bind, auth or exposure. LocalAI v5.3.1, PAIR v1.2.0, exo v1.0.71 and Jan v0.8.8 unchanged. Nothing for OPPORTUNITIES.
+- Search reading (§7): WebSearch `UCompute engineering notes` on `ucompute.github.io` → no results; control `Ollama REST API documentation` on `ollama.readthedocs.io` → 10. Negative at T+54.
+- Experiments: **X-09 read (due 12-28, missed): not started, parked** (OWNER-ASKS 16 open).
+- **Weekly W53 written late** by this daily (`analytics/weekly/2026-W53.md`), because the 12-28 weekly did not run. No strategy change.
+- Decisions: none beyond parking X-09. Failures: the routines named above (12-25 to 12-29); no tool or permission failure today.

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-24 ~14:20 UTC (cloud daily; quiet: no evidence, nothing published; 12-24 measurement unchanged; Ollama v0.40.26-rc1 and LocalAI v5.3.1 seen, nothing for us)
+Updated: 2026-12-30 ~14:40 UTC (cloud daily; **routines failed 12-25 to 12-29**, owner notified; W53 written late; X-09 parked; quiet otherwise: no evidence, nothing published, measurements unchanged; Ollama v0.41.0-rc1 seen, nothing for us)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -14,6 +14,7 @@ Updated: 2026-12-24 ~14:20 UTC (cloud daily; quiet: no evidence, nothing publish
 - **Measurement change (W50):** `scripts/measure_public.py` now reads replies to our Bluesky posts into `analytics/replies.jsonl` (first run 2026-12-08 06:17 UTC) and labels the "uCompute Junior" collision (`collision: true`, `new_mentions_not_collision`). 5 historical mention lines labelled.
 - **Source visibility (new, W51, OWNER-ASKS 16):** the owner's public repository README was rewritten 2026-12-12 (commit 7a0e1de) and points readers at the development repository to build and try; that repository, the website repository and this one load for an unauthenticated reader (WebFetch); the Actions repository search has listed them since 2026-11-09. No decision or `claims.json` change records a source publication, so the registry and three published notes (`2026-10-31-loopback-rpc-vs-authenticated-transport`, `2026-10-31-verify-a-gguf-download`, `2026-11-05-ucompute-and-nvidia-pair`) still say "The source has not been published yet." Growth changes nothing public about the source and never links those repositories until the records change.
 - **Weekly W51:** `analytics/weekly/2026-W51.md`. Funnel unchanged at zero past Understanding (2 outside replies, one probable bot). Post 22 good, post 23 acceptable and the last in that thread. Strategy: read whole measurement files (runbook §2.5 diff); thread discipline; OWNER-ASKS 16 first. X-09 registered (read 12-28, starts only if 16 says deliberate).
+- **Weekly W53:** `analytics/weekly/2026-W53.md` (written late by the 12-30 daily). Nothing published. Funnel unchanged at zero, search negative at T+54 with the control passing. The routines failed for five days. No strategy change.
 - **Weekly W52:** `analytics/weekly/2026-W52.md`. Nothing published all week, correctly. Funnel unchanged (0 followers, 0 stars, search negative at T+45 with control passing; 3 outside replies, one bot). No strategy change of substance; the bottleneck is owner answers (16, 12, 13, 14). Competitors (primary, git): PAIR v1.2.0 refuses LAN engine binds by default; LocalAI v5.3.0 made LAN pairing opt-in; Mesh trust policy still off by default; Ollama v0.40.25; llama.cpp b13574 (RPC warning unchanged; b13689 on 12-24, no RPC commits). Since: Ollama v0.40.26-rc1 (native agent runtime), LocalAI v5.3.1 (bug fixes); nothing on exposure.
 - **Positioning (W52):** lead unchanged, wording tightened: say a *paired* device's requests are refused until each device is allowed. Closed-by-default exposure (bind, LAN pairing) is now common and not ours.
 - **Positioning (W51):** lead with default-deny as a default only. The prompt-free audit log is no longer distinctive: Mesh LLM has documented a bodiless request log since v0.80.0 (`research/COMPETITORS.md` 12-14). Never call the audit log distinctive.
@@ -24,6 +25,7 @@ Updated: 2026-12-24 ~14:20 UTC (cloud daily; quiet: no evidence, nothing publish
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
+- **Health 2026-12-30: FAILED 12-25 to 12-29, recovered today.** No cloud daily, retry or weekly for five days (last entry 12-24). Actions kept measuring and reported `overdue: true` from 12-26. Owner notified by push; OWNER-ASKS 15 updated. Today's daily fired 14:07 UTC and ran normally.
 - **Health 2026-12-24: healthy** (daily 12-02 to 12-24; fired 14:08 UTC, an hour late for the fourth day; 12-24 Actions file landed 14:01 UTC and was diffed)
 - **Health 2026-12-23: healthy** (daily 12-02 to 12-23; fired 14:08 UTC, an hour late for the third day; 12-22 and 12-23 Actions files landed, both diffed)
 - **Health 2026-12-22: healthy** (daily 12-02 to 12-22; fired 14:08 UTC, an hour late for the second day; the 12-21 Actions file landed, 12-22 not by 14:15)
@@ -40,12 +42,11 @@ Updated: 2026-12-24 ~14:20 UTC (cloud daily; quiet: no evidence, nothing publish
 - Hosts blocked from the cloud vary by run (github.com HTML, docs.jan.ai, lmstudio.ai, ucompute.github.io); use git clone and raw.githubusercontent.com.
 
 ## Next actions (ranked)
-1. **Source visibility:** watch `evidence/upstream/` for a decision or `claims.json` change recording source publication (OWNER-ASKS 16, open since 12-14). If it arrives: milestone check, update `claims/registry.json`, correct the three notes that say the source is unpublished (fact-check, lint, `build_notes.py`, publish), then start X-09. If the owner makes repositories private again, record it and close X-09 void. Until then: no public word about the source, no link to those repositories.
-2. **Daily measurement diff** (runbook §2.5): through 12-23 → 12-24 done (no change); diff 12-24 → 12-25 next; log every changed field; late repost/follow changes on X-08 posts are logged, not a reopening. A missing day is logged; two in a row is a failure for OWNER-ASKS 15.
-3. **Evidence-sync guard:** the mirror must not regress below D-037 (`SYNC.md` wp04/fix-pass 45926e7). A branch past D-037 → milestone check.
-4. **X-09 read 2026-12-28:** if OWNER-ASKS 16 is still open, record "not started" and park it. W53 weekly the same day.
-5. **One real story from the evidence**, only if one exists (VOICE categories 1–3, fact-checked). Holiday week; expect nothing. Post-11 thread stays closed.
-6. **Routine health:** one "cloud daily" entry every UTC day; two days without one is a failure for the log and OWNER-ASKS.
-7. **Advisory check (local/Program Control):** CVE-2026-86317, VulnCheck "RPC copy tensor" OOB write (b11450–b12658), VulnCheck RPC oversized-recv DoS (b2877–b11935), CVE-2026-34159 (fixed b8492), CVE-2026-118375 (RDMA), unverified CVE-2026-107183, against pin b11609 at a primary source; nothing public until verified. No llama.cpp commit through b13574 names any of them.
-8. **Local session:** Rapid7 primary for the 0.0.0.0 note's dated update (now also the PAIR/LocalAI exposure row in OPPORTUNITIES); selfh.st 2026 survey primary; Fosstodon rules; repository traffic (X-05); LM Studio changelog.
-9. **Owner decisions pending:** OWNER-ASKS 16, then 12, 13, 14, 3, 5, 9, 15. Don't re-ask.
+1. **Routine health:** one "cloud daily" entry every UTC day. If two more days pass without one, notify the owner and add a dated update to OWNER-ASKS 15. Note whether the 12-30 21:00 retry and the 01-04 weekly run.
+2. **Source visibility:** watch `evidence/upstream/` for a decision or `claims.json` change recording source publication (OWNER-ASKS 16, open since 12-14). If it arrives: milestone check, update `claims/registry.json`, correct the three notes that say the source is unpublished (fact-check, lint, `build_notes.py`, publish), then restart X-09 with a fresh 14-day window. If the repositories go private again, close X-09 as void. Until then, say nothing public about the source and don't link those repositories.
+3. **Daily measurement diff** (runbook §2.5): done through 12-28 → 12-29 (only `overdue` changed). Next: diff 12-29 → 12-30 and log every changed field. `overdue` should go back to false once today's entry is pushed.
+4. **Evidence-sync guard:** the mirror must not fall below D-037 (`SYNC.md` wp04/fix-pass 45926e7). A branch past D-037 means a milestone check.
+5. **One real story from the evidence**, only if one exists (VOICE categories 1–3, fact-checked). The post-11 thread stays closed.
+6. **Advisory check (local/Program Control):** CVE-2026-86317, VulnCheck "RPC copy tensor" OOB write (b11450–b12658), VulnCheck RPC oversized-recv DoS (b2877–b11935), CVE-2026-34159 (fixed b8492), CVE-2026-118375 (RDMA), unverified CVE-2026-107183, against pin b11609 at a primary source; nothing public until verified. No llama.cpp commit through b13816 names any of them (#35928 is an RDMA loopback stall fix, not an advisory).
+7. **Local session:** Rapid7 primary for the 0.0.0.0 note's dated update; selfh.st 2026 survey primary; Fosstodon rules; repository traffic (X-05); LM Studio changelog; `RemoteTrigger list_runs` for the 12-25 to 12-29 gap.
+8. **Owner decisions pending:** OWNER-ASKS 16, then 15, 12, 13, 14, 3, 5, 9. Don't re-ask.

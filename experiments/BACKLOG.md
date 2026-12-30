@@ -95,3 +95,5 @@ The daily and weekly routines logged nothing from 2026-11-07 to 2026-12-01, so t
 - **X-09 retained, not started:** OWNER-ASKS 16 unanswered. Read 2026-12-28; if 16 is still open then, record "not started" and park it.
 - **X-07** (closed) reading repeated: WebSearch `UCompute engineering notes` on `ucompute.github.io` → no results; control on `ollama.readthedocs.io` → 10. Negative at T+45.
 - X-01, X-05 retained (blocked / local); X-02, X-04 stay abandoned on Bluesky. No new experiment registered: every candidate waits on an owner answer (12, 13, 14, 16).
+
+- 2026-12-30 (cloud daily; the 12-28 read was missed because the routines failed 12-25 to 12-29): **X-09 not started, parked.** OWNER-ASKS 16 is still open, and the development repository's counts were never added to the Actions job. Restart with a fresh 14-day window only if 16 is answered "deliberate"; void if "not deliberate".
