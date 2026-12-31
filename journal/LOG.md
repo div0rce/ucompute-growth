@@ -568,3 +568,4 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Monitoring (primary, git): llama.cpp b13865, 48 commits since 12-30 12:00 UTC; the only RPC one is #36171 (test retry, already logged). Ollama v0.41.0-rc1, LocalAI v5.3.1, exo v1.0.71, PAIR v1.2.0, Jan v0.8.8 unchanged. One WebSearch on exposed local LLM servers returned only items already in OPPORTUNITIES (Rapid7, CSA 11-30, SANS, Bleeding Llama). Nothing added.
 - Experiments: none moved (X-09 parked on OWNER-ASKS 16).
 - Decisions: none. Failures: none.
+- cloud daily retry: nothing to do (retry `trig_01Hr6VmMMhkG7RQZxahnrmRN`, 22:09 UTC; access check PUSH_OK).
