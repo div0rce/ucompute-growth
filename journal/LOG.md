@@ -556,3 +556,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - **Weekly W53 written late** by this daily (`analytics/weekly/2026-W53.md`), because the 12-28 weekly did not run. No strategy change.
 - Decisions: none beyond parking X-09. Failures: the routines named above (12-25 to 12-29); no tool or permission failure today.
 - cloud daily retry: nothing to do (retry `trig_01Hr6VmMMhkG7RQZxahnrmRN`, 22:09 UTC; access check PUSH_OK).
+
+## 2026-12-31 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 14:08 UTC). Recovered: the checkout started detached; switched to `main`, up to date at eaa3f3d. Notes up to date at a2bdc0e. No earlier entry today.
+- Access check: PUSH_OK (`* [new branch] HEAD -> access-test`, dry run).
+- Routine health: second consecutive day after the 12-25 to 12-29 gap; the 12-30 21:00 retry ran (entry 22:09 UTC). Recovery holds.
+- Milestone check: `evidence/upstream/` unchanged since 2026-12-12 (SYNC.md wp04/fix-pass 45926e7; highest D-037). No claims work. OWNER-ASKS 16 still unanswered.
+- Channel check: no new grant. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout. Bluesky queue fully posted. Nothing published.
+- Pipeline: no new evidence, so no piece advanced. `test_claims_lint` ok; `claims_lint content --strict` 19 files, 0 findings; `voice_lint` 8 unpublished posts, 0 findings.
+- Measurement: diff 12-29 → 12-30: `date`, `last_cloud_daily` 12-24 → 12-30, `overdue` true → false. Nothing else changed. The 12-31 file had not landed by 14:09 UTC. `mentions.jsonl` 7 lines, `replies.jsonl` 3 lines, unchanged. Not re-measured.
+- Monitoring (primary, git): llama.cpp b13865, 48 commits since 12-30 12:00 UTC; the only RPC one is #36171 (test retry, already logged). Ollama v0.41.0-rc1, LocalAI v5.3.1, exo v1.0.71, PAIR v1.2.0, Jan v0.8.8 unchanged. One WebSearch on exposed local LLM servers returned only items already in OPPORTUNITIES (Rapid7, CSA 11-30, SANS, Bleeding Llama). Nothing added.
+- Experiments: none moved (X-09 parked on OWNER-ASKS 16).
+- Decisions: none. Failures: none.
