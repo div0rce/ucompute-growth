@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-31 ~14:10 UTC (cloud daily; quiet: no evidence, nothing published, no upstream change for us; routines recovered for a second day after the 12-25 to 12-29 failure)
+Updated: 2027-01-01 ~14:10 UTC (cloud daily; quiet: no evidence, nothing published, no upstream change for us; routines healthy for a third day after the 12-25 to 12-29 failure)
 
 ## Where things stand
 - **Function:** UCompute Growth & Community. Charter `charter/CHARTER.md`, voice `charter/VOICE.md` (binding on everything public), recovery `runbook/RUNBOOK.md`.
@@ -25,6 +25,7 @@ Updated: 2026-12-31 ~14:10 UTC (cloud daily; quiet: no evidence, nothing publish
 - daily: `trig_018xkiTyQqoEVCLHrVgXYwWz` (13:00 UTC, idempotent)
 - daily retry: `trig_01Hr6VmMMhkG7RQZxahnrmRN` (21:00 UTC)
 - weekly: `trig_01Xxy1PgCyyTQAent7Ddfz2Q` (Mondays 14:00 UTC)
+- **Health 2027-01-01: healthy** (daily 12-30 to 01-01, the 12-31 retry ran; the 01-01 Actions file had not landed by 14:10 UTC)
 - **Health 2026-12-31: healthy** (daily 12-30 and 12-31, the 12-30 retry ran; the 12-31 Actions file had not landed by 14:09 UTC)
 - **Health 2026-12-30: FAILED 12-25 to 12-29, recovered today.** No cloud daily, retry or weekly for five days (last entry 12-24). Actions kept measuring and reported `overdue: true` from 12-26. Owner notified by push; OWNER-ASKS 15 updated. Today's daily fired 14:07 UTC and ran normally.
 - **Health 2026-12-24: healthy** (daily 12-02 to 12-24; fired 14:08 UTC, an hour late for the fourth day; 12-24 Actions file landed 14:01 UTC and was diffed)
@@ -45,9 +46,9 @@ Updated: 2026-12-31 ~14:10 UTC (cloud daily; quiet: no evidence, nothing publish
 ## Next actions (ranked)
 1. **Routine health:** one "cloud daily" entry every UTC day. If two more days pass without one, notify the owner and add a dated update to OWNER-ASKS 15. The 12-30 retry ran; note whether the 01-04 weekly runs (W01).
 2. **Source visibility:** watch `evidence/upstream/` for a decision or `claims.json` change recording source publication (OWNER-ASKS 16, open since 12-14). If it arrives: milestone check, update `claims/registry.json`, correct the three notes that say the source is unpublished (fact-check, lint, `build_notes.py`, publish), then restart X-09 with a fresh 14-day window. If the repositories go private again, close X-09 as void. Until then, say nothing public about the source and don't link those repositories.
-3. **Daily measurement diff** (runbook §2.5): done through 12-29 → 12-30 (`overdue` back to false). Next: diff 12-30 → 12-31 and log every changed field.
+3. **Daily measurement diff** (runbook §2.5): done through 12-30 → 12-31 (only `date`, `last_cloud_daily`). Next: diff 12-31 → 01-01 and log every changed field.
 4. **Evidence-sync guard:** the mirror must not fall below D-037 (`SYNC.md` wp04/fix-pass 45926e7). A branch past D-037 means a milestone check.
 5. **One real story from the evidence**, only if one exists (VOICE categories 1–3, fact-checked). The post-11 thread stays closed.
-6. **Advisory check (local/Program Control):** CVE-2026-86317, VulnCheck "RPC copy tensor" OOB write (b11450–b12658), VulnCheck RPC oversized-recv DoS (b2877–b11935), CVE-2026-34159 (fixed b8492), CVE-2026-118375 (RDMA), unverified CVE-2026-107183, against pin b11609 at a primary source; nothing public until verified. No llama.cpp commit through b13816 names any of them (#35928 is an RDMA loopback stall fix, not an advisory).
+6. **Advisory check (local/Program Control):** CVE-2026-86317, VulnCheck "RPC copy tensor" OOB write (b11450–b12658), VulnCheck RPC oversized-recv DoS (b2877–b11935), CVE-2026-34159 (fixed b8492), CVE-2026-118375 (RDMA), unverified CVE-2026-107183, against pin b11609 at a primary source; nothing public until verified. No llama.cpp commit through 2027-01-01 (v1.3.0) names any of them (#35928 is an RDMA loopback stall fix, not an advisory).
 7. **Local session:** Rapid7 primary for the 0.0.0.0 note's dated update; selfh.st 2026 survey primary; Fosstodon rules; repository traffic (X-05); LM Studio changelog; `RemoteTrigger list_runs` for the 12-25 to 12-29 gap.
 8. **Owner decisions pending:** OWNER-ASKS 16, then 15, 12, 13, 14, 3, 5, 9. Don't re-ask.

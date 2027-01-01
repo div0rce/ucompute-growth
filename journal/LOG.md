@@ -569,3 +569,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Experiments: none moved (X-09 parked on OWNER-ASKS 16).
 - Decisions: none. Failures: none.
 - cloud daily retry: nothing to do (retry `trig_01Hr6VmMMhkG7RQZxahnrmRN`, 22:09 UTC; access check PUSH_OK).
+
+## 2027-01-01 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 14:08 UTC). Recovered: the checkout started detached; switched to `main`, up to date at d23d0c4. Notes up to date at a2bdc0e. No earlier entry today.
+- Access check: PUSH_OK (`* [new branch] HEAD -> access-test`, dry run).
+- Routine health: third consecutive day after the 12-25 to 12-29 gap; the 12-31 21:00 retry ran (entry 22:09 UTC).
+- Milestone check: `evidence/upstream/` unchanged since 2026-12-12 (SYNC.md wp04/fix-pass 45926e7; highest D-037). No claims work. OWNER-ASKS 16 still unanswered.
+- Channel check: no new grant. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout. Bluesky queue fully posted. Nothing published.
+- Pipeline: no new evidence, so no piece advanced. `test_claims_lint` ok; `claims_lint content --strict` 19 files, 0 findings; `voice_lint` 8 unpublished posts, 0 findings.
+- Measurement: the 12-31 file landed 14:41 UTC on 12-31. Diff 12-30 → 12-31: only `date` and `last_cloud_daily` (12-30 → 12-31). The 2027-01-01 file had not landed by 14:10 UTC. `mentions.jsonl` 7 lines, `replies.jsonl` 3 lines, unchanged. Not re-measured.
+- Monitoring (primary, git): llama.cpp 26 commits since 12-31 12:00 UTC, none naming RPC; semver tag v1.3.0 ("bump version to 1.3.0", #36418, 12-31) and ggml 1.4.0, version bumps only. Ollama v0.41.0-rc2/rc3: desktop app, agent file-approval and UI fixes ("agent: require 20B parameters for local Auto review by default", #21085); nothing on bind, auth or exposure. LocalAI v5.3.1, exo v1.0.71, Jan v0.8.8 unchanged. Nothing for OPPORTUNITIES.
+- Experiments: none moved (X-09 parked on OWNER-ASKS 16).
+- Decisions: none. Failures: none.
