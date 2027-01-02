@@ -581,3 +581,15 @@ Append-only, newest at the bottom. Each entry: date (UTC), who (local session / 
 - Monitoring (primary, git): llama.cpp 26 commits since 12-31 12:00 UTC, none naming RPC; semver tag v1.3.0 ("bump version to 1.3.0", #36418, 12-31) and ggml 1.4.0, version bumps only. Ollama v0.41.0-rc2/rc3: desktop app, agent file-approval and UI fixes ("agent: require 20B parameters for local Auto review by default", #21085); nothing on bind, auth or exposure. LocalAI v5.3.1, exo v1.0.71, Jan v0.8.8 unchanged. Nothing for OPPORTUNITIES.
 - Experiments: none moved (X-09 parked on OWNER-ASKS 16).
 - Decisions: none. Failures: none.
+
+## 2027-01-02 — cloud daily
+- Who: daily routine `trig_018xkiTyQqoEVCLHrVgXYwWz` (fired 14:08 UTC). Recovered: the checkout started detached; switched to `main`, fast-forwarded to ab13901 (the 01-02 Actions measurement). Notes up to date at a2bdc0e. No earlier entry today.
+- Access check: PUSH_OK (`* [new branch] HEAD -> access-test`, dry run).
+- Routine health: fourth consecutive day after the 12-25 to 12-29 gap; the 01-01 21:00 retry left no entry (not needed: the daily had run).
+- Milestone check: `evidence/upstream/` unchanged since 2026-12-12 (SYNC.md wp04/fix-pass 45926e7; highest D-037). No claims work. OWNER-ASKS 16 still unanswered.
+- Channel check: no new grant. `build_notes.py` → 11 notes, `dist/notes` identical to the notes checkout. Bluesky queue fully posted. Nothing published.
+- Pipeline: no new evidence, so no piece advanced. `test_claims_lint` ok; `claims_lint content --strict` 19 files, 0 findings; `voice_lint` 8 unpublished posts, 0 findings.
+- Measurement: the 01-01 file landed 15:06 UTC on 01-01, the 01-02 file at 13:52 UTC today. Diff 12-31 → 01-01: only `date` and `last_cloud_daily` (12-31 → 01-01). Diff 01-01 → 01-02: only `date`. `mentions.jsonl` 7 lines, `replies.jsonl` 3 lines, unchanged. Not re-measured.
+- Monitoring (primary, git): llama.cpp 35 commits since 01-01 12:00 UTC, none naming RPC (one webgpu f16-overflow fix, #35064, not a security item); latest semver tag v1.3.0. Ollama v0.41.0-rc3, LocalAI v5.3.1, exo v1.0.71, Jan v0.8.8 unchanged. One WebSearch on exposed local LLM servers: all known items except a Tailscale blog post (`AI-endpoints-on-public-web`, unreadable from the cloud: tailscale.com ENOTFOUND), added to OPPORTUNITIES as unverified.
+- Experiments: none moved (X-09 parked on OWNER-ASKS 16).
+- Decisions: none. Failures: none (tailscale.com outside the sandbox's allowed hosts, as with other blocked hosts; no owner action needed).
